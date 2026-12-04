@@ -348,5 +348,187 @@
     "key": "not to ship"
    }
   ]
+ },
+ {
+  "id": "present",
+  "title": "Jelen idők",
+  "rule": "Present Simple: szokás vagy tény, egyes szám harmadik személyben s végződéssel. Present Continuous: ami most vagy mostanában zajlik, am, is vagy are, plusz ing.",
+  "items": [
+   {
+    "level": 1,
+    "task": "Tedd egyes szám harmadik személybe. Kezdd így: he.",
+    "prompt": "I check the gauges every morning.",
+    "answer": "He checks the gauges every morning.",
+    "key": "he checks"
+   },
+   {
+    "level": 1,
+    "task": "Mondd Present Continuousban.",
+    "prompt": "She writes a report. Use: now.",
+    "answer": "She is writing a report now.",
+    "key": "is writing"
+   },
+   {
+    "level": 1,
+    "task": "Tedd tagadóba.",
+    "prompt": "We work on Sundays.",
+    "answer": "We do not work on Sundays.",
+    "key": "do not work"
+   },
+   {
+    "level": 1,
+    "task": "Kérdezz.",
+    "prompt": "The supplier delivers on Mondays.",
+    "answer": "Does the supplier deliver on Mondays?",
+    "key": "does the supplier deliver"
+   },
+   {
+    "level": 2,
+    "task": "Mondd Present Continuousban.",
+    "prompt": "I stay at a hotel. Use: this week.",
+    "answer": "I am staying at a hotel this week.",
+    "key": "am staying"
+   },
+   {
+    "level": 2,
+    "task": "Kérdezz Present Continuousban.",
+    "prompt": "You wait for the results.",
+    "answer": "Are you waiting for the results?",
+    "key": "are you waiting"
+   },
+   {
+    "level": 3,
+    "task": "Panaszkodj always szóval, Present Continuousban.",
+    "prompt": "He loses his pen.",
+    "answer": "He is always losing his pen.",
+    "key": "is always losing"
+   },
+   {
+    "level": 3,
+    "task": "Mondd szenvedőben, folyamatos jelennel.",
+    "prompt": "They are testing the new line.",
+    "answer": "The new line is being tested.",
+    "key": "is being tested"
+   }
+  ]
+ },
+ {
+  "id": "past",
+  "title": "Múlt idők",
+  "rule": "Past Simple: befejezett esemény. Past Continuous: was vagy were plusz ing, ami éppen zajlott. Past Perfect: had plusz harmadik alak, ami egy másik múltbeli esemény előtt történt.",
+  "items": [
+   {
+    "level": 1,
+    "task": "Tedd Past Simple-be.",
+    "prompt": "I go to work by car. Use: yesterday.",
+    "answer": "I went to work by car yesterday.",
+    "key": "went"
+   },
+   {
+    "level": 1,
+    "task": "Tedd tagadóba, Past Simple-ben.",
+    "prompt": "He called the customer.",
+    "answer": "He did not call the customer.",
+    "key": "did not call"
+   },
+   {
+    "level": 1,
+    "task": "Mondd Past Continuousban.",
+    "prompt": "I drive home. Use: at six o'clock.",
+    "answer": "I was driving home at six o'clock.",
+    "key": "was driving"
+   },
+   {
+    "level": 2,
+    "task": "Kapcsold össze, when szóval.",
+    "prompt": "I was reading the email. The phone rang.",
+    "answer": "I was reading the email when the phone rang.",
+    "key": "was reading"
+   },
+   {
+    "level": 2,
+    "task": "Kérdezz Past Simple-ben.",
+    "prompt": "They found the problem.",
+    "answer": "Did they find the problem?",
+    "key": "did they find"
+   },
+   {
+    "level": 2,
+    "task": "Kezdd így: when I arrived, majd Past Perfect.",
+    "prompt": "The meeting started before I arrived.",
+    "answer": "When I arrived, the meeting had started.",
+    "key": "had started"
+   },
+   {
+    "level": 3,
+    "task": "Mondd folyamatos Past Perfectben.",
+    "prompt": "She was tired because she worked all night.",
+    "answer": "She was tired because she had been working all night.",
+    "key": "had been working"
+   },
+   {
+    "level": 3,
+    "task": "Mondd used to szerkezettel.",
+    "prompt": "In the past we wrote everything on paper.",
+    "answer": "We used to write everything on paper.",
+    "key": "used to write"
+   }
+  ]
+ },
+ {
+  "id": "ppc",
+  "title": "Present Perfect Continuous",
+  "rule": "Have vagy has, plusz been, plusz ing. Egy múltban kezdődött és még tartó folyamatra használd. A for időtartamot, a since kezdőpontot jelöl.",
+  "items": [
+   {
+    "level": 1,
+    "task": "Mondd Present Perfect Continuousban.",
+    "prompt": "I learn English. Use: for two years.",
+    "answer": "I have been learning English for two years.",
+    "key": "have been learning"
+   },
+   {
+    "level": 1,
+    "task": "Mondd Present Perfect Continuousban.",
+    "prompt": "It rains. Use: since the morning.",
+    "answer": "It has been raining since the morning.",
+    "key": "has been raining"
+   },
+   {
+    "level": 1,
+    "task": "Mondd Present Perfect Continuousban.",
+    "prompt": "We wait for the delivery. Use: all day.",
+    "answer": "We have been waiting for the delivery all day.",
+    "key": "have been waiting"
+   },
+   {
+    "level": 2,
+    "task": "Kérdezz how long kezdéssel.",
+    "prompt": "You work here.",
+    "answer": "How long have you been working here?",
+    "key": "how long have you been working"
+   },
+   {
+    "level": 2,
+    "task": "Tedd tagadóba, Present Perfect Continuousban.",
+    "prompt": "She sleeps well. Use: lately.",
+    "answer": "She has not been sleeping well lately.",
+    "key": "has not been sleeping"
+   },
+   {
+    "level": 3,
+    "task": "Az eredményt mondd Present Perfect Simple-ben.",
+    "prompt": "I have been writing reports. Use: three, so far.",
+    "answer": "I have written three reports so far.",
+    "key": "have written"
+   },
+   {
+    "level": 3,
+    "task": "Magyarázd a fáradtságot. Kezdd így: I have been.",
+    "prompt": "I am tired. I drive all day.",
+    "answer": "I have been driving all day.",
+    "key": "have been driving"
+   }
+  ]
  }
 ]

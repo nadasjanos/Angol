@@ -1,6 +1,6 @@
 // Online: mindig a friss verziót tölti le. Offline: a mentett példányt adja.
-var CACHE = "szogyakorlo-v3";
-var FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "lesson.js", "data/words.json", "data/stories.json", "data/grammar.json", "data/speaking.json"];
+var CACHE = "szogyakorlo-v4";
+var FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "lesson.js", "profiles.js", "data/placement.json", "data/words.json", "data/stories.json", "data/grammar.json", "data/speaking.json"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });

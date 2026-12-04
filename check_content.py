@@ -13,6 +13,7 @@ def betolt(nev):
 hibak = []
 szavak, tortenetek, nyelvtan = betolt("words"), betolt("stories"), betolt("grammar")
 betolt("speaking")
+felmero = betolt("placement")
 
 hianyzo = 0
 for kulcs, tema in szavak.items():
@@ -33,6 +34,12 @@ for tema in nyelvtan:
     for f in tema["items"]:
         if f["key"].lower() not in f["answer"].lower():
             hibak.append(f"A kulcsrész nincs a válaszban: {f['answer']}")
+
+for f in felmero:
+    if f["key"].lower() not in f["answer"].lower():
+        hibak.append(f"A kulcsrész nincs a válaszban: {f['answer']}")
+    if f["tid"] not in [t["id"] for t in nyelvtan]:
+        hibak.append(f"Ismeretlen téma: {f['tid']}")
 
 print(f"Történet: {len(tortenetek)}, nyelvtani téma: {len(nyelvtan)}")
 print(f"Példamondat nélküli régi szó: {hianyzo}")

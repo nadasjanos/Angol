@@ -26,8 +26,8 @@
   var run = 0;           // futásazonosító: ha változik, a régi lépés leáll
   var rec = null, micOk = !!Rec, paused = false, autoPaused = false;
 
-  function load(k, f) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch (e) { return f; } }
-  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function load(k, f) { try { var r = localStorage.getItem(Profiles.key(k)); return r ? JSON.parse(r) : f; } catch (e) { return f; } }
+  function store(k, v) { try { localStorage.setItem(Profiles.key(k), JSON.stringify(v)); } catch (e) {} }
 
   // ---------- SZÖVEG ÖSSZEHASONLÍTÁS ----------
   function norm(s) {
@@ -53,6 +53,11 @@
   }
   // mondatnál a nyelvtani kulcsrésznek pontosan szerepelnie kell
   function matchSentence(said, answer, key) {
+    // az angol "'s" lehet "is" és "has" is
+    var asHas = String(said).replace(/[’']s\b/g, " has");
+    return sentenceFits(said, answer, key) || sentenceFits(asHas, answer, key);
+  }
+  function sentenceFits(said, answer, key) {
     var t = norm(said), a = norm(answer);
     if (!has(t, norm(key))) return false;
     var tw = t.split(" "), aw = a.split(" ");
@@ -165,6 +170,42 @@
     store(LEVEL_KEY, lv);
   }
 
+  // ---------- HIBANAPLÓ (témánként az utolsó 10 válasz) ----------
+  function logTopic(tid, ok) {
+    if (!lv.topics) lv.topics = {};
+    var r = lv.topics[tid] || [];
+    r.push(ok ? 1 : 0);
+    lv.topics[tid] = r.slice(-10);
+    store(LEVEL_KEY, lv);
+  }
+  function errorRate(tid) {
+    var r = (lv.topics || {})[tid];
+    return r && r.length ? 1 - r.reduce(function (a, b) { return a + b; }, 0) / r.length : 0;
+  }
+  // magas pont = előbb kerül sorra: sok hiba vagy rég hallott téma
+  function priority(g) {
+    var last = lv.heard["g_" + g.id];
+    return errorRate(g.id) * 1.5 + (last ? Math.min((Date.now() - last) / (7 * 86400000), 1) : 1);
+  }
+  function weakTopics() {
+    return content.grammar.filter(function (g) { return errorRate(g.id) > 0; })
+      .sort(function (a, b) { return errorRate(b.id) - errorRate(a.id); }).slice(0, 3)
+      .map(function (g) { return g.title + " (" + Math.round(errorRate(g.id) * 100) + "% hiba)"; });
+  }
+
+  // ---------- SZINTFELMÉRŐ ----------
+  function placementSteps() {
+    var steps = [{ b: 0, type: "intro", d: { text: "Szintfelmérő. Válaszolj angolul, teljes mondattal. Ha nem tudod, mondd: nem tudom." } }];
+    content.placement.forEach(function (p) { steps.push({ b: 0, type: "test", d: Object.assign({}, p) }); });
+    steps.push({ b: 4, type: "testEnd", d: {} });
+    return steps;
+  }
+  function passed(level) {
+    var items = L.steps.filter(function (s) { return s.type === "test" && s.d.level === level; });
+    var good = items.filter(function (s) { return s.d.result; }).length;
+    return good >= Math.ceil(items.length * (level === 1 ? 0.8 : 0.65));
+  }
+
   // ---------- LECKE ÖSSZEÁLLÍTÁSA ----------
   function reviewWords() {
     var data = SZ.data(), progress = SZ.progress(), t = SZ.today(), seen = {}, due = [], fresh = [], later = [];
@@ -206,11 +247,12 @@
       add(1, "storyRead", { s: s, slow: false }, false);
       s.questions.forEach(function (q) { add(1, "question", q, false); });
     });
-    var topics = SZ.shuffle(content.grammar).sort(function (a, b) { return (lv.heard["g_" + a.id] || 0) - (lv.heard["g_" + b.id] || 0); });
-    var g = topics[0], items = g.items.filter(function (i) { return i.level <= lv.level; });
+    var topics = SZ.shuffle(content.grammar).sort(function (a, b) { return priority(b) - priority(a); });
+    function tagged(t) { return t.items.filter(function (i) { return i.level <= lv.level; }).map(function (i) { return Object.assign({ tid: t.id }, i); }); }
+    var g = topics[0], items = tagged(g);
     items.sort(function (a, b) { return b.level - a.level; });
     add(2, "rule", g);
-    items.concat(topics[1].items.concat(topics[2].items).filter(function (i) { return i.level <= lv.level; })).forEach(function (i) { add(2, "transform", i); });
+    items.concat(tagged(topics[1]), tagged(topics[2])).forEach(function (i) { add(2, "transform", i); });
     add(3, "intro", { text: "Negyedik blokk: beszéd. Válaszolj szabadon, ezt nem pontozom." });
     pick(content.speaking, function (s) { return s.q; }).forEach(function (s) { add(3, "speak", s); });
     add(4, "end");
@@ -265,7 +307,25 @@
       await hu(d.task, id);
       await en(d.prompt, id, 0.85);
       var ok = await answer(id, function (t) { return matchSentence(t, d.answer, d.key); }, d.answer, 10000);
-      if (ok !== null) score(ok);
+      if (ok !== null) { score(ok); if (d.tid) logTopic(d.tid, ok); }
+    },
+    test: async function (d, id) {
+      await hu(d.task, id);
+      await en(d.prompt, id, 0.85);
+      var r = await listen("en-US", 12000, function (t) { return matchSentence(t, d.answer, d.key); }, id);
+      if (r.type === "off") { await hu("A szintfelmérőhöz működő hangfelismerés kell. Később folytathatod.", id); pause(true); autoPaused = false; throw new Stopped(); }
+      d.result = r.type === "right";
+      logTopic(d.tid, d.result);
+      await hu("Rendben.", id);
+      var next = L.steps[L.i + 1];
+      // ha egy szint nem sikerült, a nehezebb kérdéseket kihagyjuk
+      if ((!next || !next.d.level || next.d.level !== d.level) && !passed(d.level)) L.i = L.steps.length - 2;
+    },
+    testEnd: async function (d, id) {
+      lv.level = passed(1) ? (passed(2) ? 3 : 2) : 1;
+      lv.results = []; store(LEVEL_KEY, lv);
+      var weak = content.grammar.filter(function (g) { return errorRate(g.id) > 0; }).map(function (g) { return g.title; }).slice(0, 3);
+      await hu("Kész a felmérés. A szinted: " + LEVELS[lv.level].replace("+", " plusz") + ". " + (weak.length ? "Gyakorolni érdemes: " + weak.join(", ") + "." : ""), id);
     },
     speak: async function (d, id) {
       await en(d.q, id);
@@ -281,14 +341,14 @@
   };
 
   // ---------- VEZÉRLÉS ----------
-  function save() { if (L) store(KEY, { steps: L.steps, i: L.i, spent: L.spent, minutes: L.minutes, notice: L.notice, saved: Date.now() }); }
+  function save() { if (L) store(KEY, { test: L.test, steps: L.steps, i: L.i, spent: L.spent, minutes: L.minutes, notice: L.notice, saved: Date.now() }); }
   async function loop() {
     var id = ++run;
     try {
       while (L.i < L.steps.length) {
         var s = L.steps[L.i];
         // ha a blokk ideje letelt, új egységet már nem kezdünk
-        if (s.b < 4 && s.unit && s.type !== "intro" && s.type !== "rule") {
+        if (!L.test && s.b < 4 && s.unit && s.type !== "intro" && s.type !== "rule") {
           var budget = MINUTES[L.minutes][s.b] * 60000;
           var need = s.type === "storyWords" ? budget * 0.25 : 0;
           if (budget - L.spent[s.b] <= need) { var b = s.b; while (L.steps[L.i].b === b) L.i++; continue; }
@@ -336,10 +396,10 @@
     } catch (e) { if (!(e instanceof Stopped)) console.error(e); }
   }
   function resume() { if (L) restart(); }
-  function start(saved) {
+  function start(saved, test) {
     stopAudio(); SZ.stopQuizAudio();
     micOk = !!Rec && navigator.onLine !== false;
-    L = saved || { steps: buildSteps(), i: 0, spent: [0, 0, 0, 0], minutes: prefs.minutes, notice: "" };
+    L = saved || { test: !!test, steps: test ? placementSteps() : buildSteps(), i: 0, spent: [0, 0, 0, 0], minutes: prefs.minutes, notice: "" };
     paused = false;
     SZ.state.screen = "lesson"; SZ.keepAwake(true);
     var first = ++run;
@@ -348,7 +408,7 @@
   }
   function exit() { halt(); save(); L = null; paused = false; document.body.className = ""; SZ.home(); }
   function finish() {
-    localStorage.removeItem(KEY); L = null; document.body.className = ""; SZ.home();
+    localStorage.removeItem(Profiles.key(KEY)); L = null; document.body.className = ""; SZ.home();
   }
 
   // ---------- KÉPERNYŐ ----------
@@ -356,7 +416,7 @@
     var s = L.steps[Math.min(L.i, L.steps.length - 1)];
     document.body.className = "lesson-" + prefs.mode;
     SZ.root.innerHTML =
-      '<div class="quiz-top"><span>' + (BLOCKS[s.b] || "Vége") + '</span><span>' + LEVELS[lv.level] + ' · ' + L.minutes + ' perc</span></div>' +
+      '<div class="quiz-top"><span>' + (L.test ? "Szintfelmérő" : BLOCKS[s.b] || "Vége") + '</span><span>' + LEVELS[lv.level] + (L.test ? '' : ' · ' + L.minutes + ' perc') + '</span></div>' +
       '<div class="card lesson-card">' +
         '<button id="l-main" class="lesson-main"><span id="l-icon">' + (paused ? "⏸" : "…") + '</span>' +
           '<span class="lesson-hint">' + (paused ? "Szünet. Koppints, vagy mondd: folytasd" : "Koppintás: szünet") + '</span></button>' +
@@ -386,6 +446,8 @@
       '<div class="stats">Időtartam</div>' + pills("min", { 20: "20 perc", 25: "25 perc", 30: "30 perc" }, prefs.minutes) +
       '<div class="stats">Szint (az eredményeid alapján magától változik)</div>' + pills("level", LEVELS, lv.level) +
       '<button class="start-btn lesson-start" id="l-start">Lecke indítása</button>' +
+      '<div class="file-row"><button class="btn-small" id="l-test">Szintfelmérő (kb. 10 perc)</button></div>' +
+      (weakTopics().length ? '<div class="stats">Gyenge témák: ' + weakTopics().join(", ") + '</div>' : '') +
       (saved ? '<button class="start-btn lesson-start" id="l-resume">Megkezdett lecke folytatása</button>' : '') +
       '<div class="stats">Állítsd be és indítsd el álló autóban. A képernyő maradjon bekapcsolva.</div>' +
       '</div></div>';
@@ -396,6 +458,7 @@
     each("[data-min]", function (b) { prefs.minutes = +b.getAttribute("data-min"); store("szogyakorlo-lesson-prefs", prefs); });
     each("[data-level]", function (b) { lv.level = +b.getAttribute("data-level"); lv.results = []; store(LEVEL_KEY, lv); });
     document.getElementById("l-start").onclick = function () { start(null); };
+    document.getElementById("l-test").onclick = function () { start(null, true); };
     var r = document.getElementById("l-resume");
     if (r) r.onclick = function () { start(load(KEY, null)); };
   }

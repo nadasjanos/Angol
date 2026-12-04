@@ -1,0 +1,146 @@
+[
+ {
+  "level": 1,
+  "tid": "present",
+  "task": "Kérdezz.",
+  "prompt": "You speak German.",
+  "answer": "Do you speak German?",
+  "key": "do you speak"
+ },
+ {
+  "level": 1,
+  "tid": "past",
+  "task": "Tedd Past Simple-be.",
+  "prompt": "We buy a new press. Use: last year.",
+  "answer": "We bought a new press last year.",
+  "key": "bought"
+ },
+ {
+  "level": 1,
+  "tid": "present_perfect",
+  "task": "Mondd Present Perfectben.",
+  "prompt": "I finish the test. Use: already.",
+  "answer": "I have already finished the test.",
+  "key": "have already finished"
+ },
+ {
+  "level": 1,
+  "tid": "future",
+  "task": "Mondd going to szerkezettel.",
+  "prompt": "She visits the customer.",
+  "answer": "She is going to visit the customer.",
+  "key": "going to visit"
+ },
+ {
+  "level": 1,
+  "tid": "conditional",
+  "task": "Első típusú feltételes mondat.",
+  "prompt": "It rains. We stay inside.",
+  "answer": "If it rains, we will stay inside.",
+  "key": "will stay"
+ },
+ {
+  "level": 1,
+  "tid": "passive",
+  "task": "Mondd szenvedő szerkezettel.",
+  "prompt": "They made the part in Hungary.",
+  "answer": "The part was made in Hungary.",
+  "key": "was made"
+ },
+ {
+  "level": 2,
+  "tid": "ppc",
+  "task": "Kérdezz how long kezdéssel.",
+  "prompt": "You study English.",
+  "answer": "How long have you been studying English?",
+  "key": "have you been studying"
+ },
+ {
+  "level": 2,
+  "tid": "past",
+  "task": "Kezdd így: when we arrived, majd Past Perfect.",
+  "prompt": "The train left before we arrived.",
+  "answer": "When we arrived, the train had left.",
+  "key": "had left"
+ },
+ {
+  "level": 2,
+  "tid": "conditional",
+  "task": "Második típusú feltételes mondat.",
+  "prompt": "I know the answer. I tell you.",
+  "answer": "If I knew the answer, I would tell you.",
+  "key": "would tell"
+ },
+ {
+  "level": 2,
+  "tid": "passive",
+  "task": "Mondd szenvedő szerkezettel.",
+  "prompt": "Someone has cancelled the meeting.",
+  "answer": "The meeting has been cancelled.",
+  "key": "has been cancelled"
+ },
+ {
+  "level": 2,
+  "tid": "reported",
+  "task": "Mondd függő beszédben, így kezdd: He said.",
+  "prompt": "I will send it.",
+  "answer": "He said he would send it.",
+  "key": "would send"
+ },
+ {
+  "level": 2,
+  "tid": "polite",
+  "task": "Kezdd így: would you mind.",
+  "prompt": "Close the door.",
+  "answer": "Would you mind closing the door?",
+  "key": "would you mind closing"
+ },
+ {
+  "level": 3,
+  "tid": "conditional",
+  "task": "Harmadik típusú feltételes mondat.",
+  "prompt": "We did not know. We did not help.",
+  "answer": "If we had known, we would have helped.",
+  "key": "would have helped"
+ },
+ {
+  "level": 3,
+  "tid": "passive",
+  "task": "Mondd szenvedő szerkezettel.",
+  "prompt": "They are building a new hall.",
+  "answer": "A new hall is being built.",
+  "key": "is being built"
+ },
+ {
+  "level": 3,
+  "tid": "future",
+  "task": "Tedd Future Perfectbe.",
+  "prompt": "By June, I complete the course.",
+  "answer": "By June, I will have completed the course.",
+  "key": "will have completed"
+ },
+ {
+  "level": 3,
+  "tid": "reported",
+  "task": "Mondd függő beszédben, így kezdd: She asked me.",
+  "prompt": "Where do you live?",
+  "answer": "She asked me where I lived.",
+  "key": "where i lived"
+ },
+ {
+  "level": 3,
+  "tid": "past",
+  "task": "Mondd folyamatos Past Perfectben.",
+  "prompt": "They waited for an hour before the bus came.",
+  "answer": "They had been waiting for an hour before the bus came.",
+  "key": "had been waiting"
+ },
+ {
+  "level": 3,
+  "tid": "conditional",
+  "task": "Fejezd ki a sajnálatot, I wish kezdéssel.",
+  "prompt": "I did not check it.",
+  "answer": "I wish I had checked it.",
+  "key": "wish i had checked"
+ }
+]

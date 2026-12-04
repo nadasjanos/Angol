@@ -459,5 +459,186 @@
     ]
    }
   ]
+ },
+ {
+  "id": "shop",
+  "level": 1,
+  "title": "At the weekend market",
+  "words": [
+   [
+    "fresh",
+    "friss"
+   ],
+   [
+    "change",
+    "visszajáró"
+   ],
+   [
+    "neighbour",
+    "szomszéd"
+   ]
+  ],
+  "text": "Every Saturday, Nora goes to the market near her flat. She likes buying fresh vegetables and homemade bread. Last Saturday, she was choosing tomatoes when she saw her neighbour, Mr Black. He was looking for his wallet, but he could not find it. Nora lent him some money. In the evening, he knocked on her door, gave the money back and brought her a jar of honey.",
+  "questions": [
+   {
+    "q": "When does Nora go to the market?",
+    "a": "She goes there every Saturday.",
+    "keys": [
+     "saturday"
+    ]
+   },
+   {
+    "q": "What was her neighbour looking for?",
+    "a": "He was looking for his wallet.",
+    "keys": [
+     "wallet",
+     "purse"
+    ]
+   },
+   {
+    "q": "What did he bring her?",
+    "a": "He brought her a jar of honey.",
+    "keys": [
+     "honey"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "firstday",
+  "level": 1,
+  "title": "The first day",
+  "words": [
+   [
+    "safety shoes",
+    "munkavédelmi cipő"
+   ],
+   [
+    "badge",
+    "kitűző, belépőkártya"
+   ],
+   [
+    "introduce",
+    "bemutat"
+   ]
+  ],
+  "text": "It was Adam's first day at the factory. At the gate, he got a badge and a pair of safety shoes. His manager showed him around and introduced him to the team. In the workshop it was very noisy, so everybody was wearing ear protection. At lunchtime, Adam was a bit nervous, but two colleagues invited him to their table. By the end of the day, he already felt much better.",
+  "questions": [
+   {
+    "q": "What did Adam get at the gate?",
+    "a": "He got a badge and safety shoes.",
+    "keys": [
+     "badge",
+     "shoes"
+    ]
+   },
+   {
+    "q": "Why was everybody wearing ear protection?",
+    "a": "Because the workshop was very noisy.",
+    "keys": [
+     "nois",
+     "loud"
+    ]
+   },
+   {
+    "q": "Who invited him to their table?",
+    "a": "Two colleagues invited him.",
+    "keys": [
+     "colleague"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "furnace",
+  "level": 2,
+  "title": "The night shift",
+  "words": [
+   [
+    "furnace",
+    "kemence"
+   ],
+   [
+    "warning light",
+    "figyelmeztető lámpa"
+   ],
+   [
+    "maintenance",
+    "karbantartás"
+   ]
+  ],
+  "text": "Gabor had been working the night shift for only a week when a warning light came on next to the furnace. The temperature looked normal on the screen, but something did not feel right. Instead of ignoring it, he stopped loading the parts and called maintenance. They discovered that a fan had been running too slowly for some time. If Gabor had carried on, a whole batch might have been damaged.",
+  "questions": [
+   {
+    "q": "What came on next to the furnace?",
+    "a": "A warning light came on.",
+    "keys": [
+     "light",
+     "warning"
+    ]
+   },
+   {
+    "q": "What did Gabor do?",
+    "a": "He stopped loading and called maintenance.",
+    "keys": [
+     "stop",
+     "maintenance",
+     "call"
+    ]
+   },
+   {
+    "q": "What was wrong?",
+    "a": "A fan had been running too slowly.",
+    "keys": [
+     "fan"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wish",
+  "level": 3,
+  "title": "A missed opportunity",
+  "words": [
+   [
+    "tender",
+    "pályázat, ajánlatkérés"
+   ],
+   [
+    "overlook",
+    "elsiklik valami felett"
+   ],
+   [
+    "in hindsight",
+    "utólag belegondolva"
+   ]
+  ],
+  "text": "The company had spent weeks preparing a tender for a large order, yet it was rejected within a day. Only then did the sales manager notice that one certificate had been overlooked. In hindsight, a simple checklist would have prevented the mistake. Nobody was blamed. Instead, the team agreed that from then on, a second person would review every offer before it left the building.",
+  "questions": [
+   {
+    "q": "Why was the tender rejected?",
+    "a": "A certificate had been overlooked.",
+    "keys": [
+     "certificate"
+    ]
+   },
+   {
+    "q": "What would have prevented the mistake?",
+    "a": "A simple checklist would have prevented it.",
+    "keys": [
+     "checklist",
+     "list"
+    ]
+   },
+   {
+    "q": "What did the team agree on?",
+    "a": "A second person would review every offer.",
+    "keys": [
+     "second",
+     "review",
+     "check"
+    ]
+   }
+  ]
  }
 ]
