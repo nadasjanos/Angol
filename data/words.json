@@ -1,0 +1,2579 @@
+{
+ "minosegugy": {
+  "label": "Minőségügy",
+  "words": [
+   [
+    "nonconformity",
+    "nemmegfelelőség",
+    "We recorded a nonconformity during the final inspection."
+   ],
+   [
+    "corrective action",
+    "helyesbítő intézkedés",
+    "The corrective action must be closed by Friday."
+   ],
+   [
+    "preventive action",
+    "megelőző intézkedés",
+    "This preventive action will reduce the risk next year."
+   ],
+   [
+    "containment action",
+    "azonnali elhárító intézkedés",
+    "Our containment action was to block the whole batch."
+   ],
+   [
+    "root cause",
+    "gyökérok",
+    "We still have not found the root cause."
+   ],
+   [
+    "customer complaint",
+    "vevői reklamáció",
+    "We received a customer complaint about the wall thickness."
+   ],
+   [
+    "audit finding",
+    "auditmegállapítás",
+    "Each audit finding needs an owner and a deadline."
+   ],
+   [
+    "supplier",
+    "beszállító",
+    "Our supplier sent the wrong material."
+   ],
+   [
+    "requirement",
+    "követelmény",
+    "The product does not meet the customer requirement."
+   ],
+   [
+    "specification",
+    "előírás",
+    "Please check the latest specification."
+   ],
+   [
+    "tolerance",
+    "tűrés",
+    "The diameter is out of tolerance."
+   ],
+   [
+    "deviation",
+    "eltérés",
+    "We reported the deviation to the customer."
+   ],
+   [
+    "concession",
+    "eltérési engedély",
+    "The customer accepted the parts under a concession."
+   ],
+   [
+    "rework",
+    "utómunka",
+    "These parts need rework before shipment."
+   ],
+   [
+    "repair",
+    "javítás",
+    "The weld repair was approved by the inspector."
+   ],
+   [
+    "scrap",
+    "selejt",
+    "Two blanks had to go to scrap."
+   ],
+   [
+    "batch",
+    "gyártási tétel",
+    "The whole batch was tested again."
+   ],
+   [
+    "traceability",
+    "nyomonkövethetőség",
+    "Heat numbers give us full traceability."
+   ],
+   [
+    "inspection",
+    "ellenőrzés",
+    "The inspection takes about twenty minutes."
+   ],
+   [
+    "incoming inspection",
+    "beérkező áru ellenőrzés",
+    "The plates are waiting for incoming inspection."
+   ],
+   [
+    "final inspection",
+    "végellenőrzés",
+    "Nothing leaves the factory without final inspection."
+   ],
+   [
+    "sampling",
+    "mintavétel",
+    "We use sampling for large series."
+   ],
+   [
+    "first article inspection",
+    "első darab ellenőrzés",
+    "The first article inspection is planned for Monday."
+   ],
+   [
+    "measuring equipment",
+    "mérőeszköz",
+    "All measuring equipment has a unique number."
+   ],
+   [
+    "calibration",
+    "kalibrálás",
+    "The calibration of this gauge has expired."
+   ],
+   [
+    "accuracy",
+    "pontosság",
+    "This method does not give enough accuracy."
+   ],
+   [
+    "repeatability",
+    "ismételhetőség",
+    "We checked the repeatability with ten measurements."
+   ],
+   [
+    "reproducibility",
+    "reprodukálhatóság",
+    "Reproducibility depends on the different operators."
+   ],
+   [
+    "uncertainty",
+    "bizonytalanság",
+    "We must consider the measurement uncertainty."
+   ],
+   [
+    "process capability",
+    "folyamatképesség",
+    "The process capability is too low for this dimension."
+   ],
+   [
+    "control chart",
+    "szabályozó kártya",
+    "The control chart shows a clear trend."
+   ],
+   [
+    "upper limit",
+    "felső határ",
+    "The value is close to the upper limit."
+   ],
+   [
+    "lower limit",
+    "alsó határ",
+    "One result is below the lower limit."
+   ],
+   [
+    "mean",
+    "átlag",
+    "The mean has moved since last week."
+   ],
+   [
+    "standard deviation",
+    "szórás",
+    "A small standard deviation means a stable process."
+   ],
+   [
+    "outlier",
+    "kiugró érték",
+    "We investigated the outlier before removing it."
+   ],
+   [
+    "failure mode",
+    "hibamód",
+    "We added a new failure mode to the FMEA."
+   ],
+   [
+    "severity",
+    "súlyosság",
+    "The severity of this failure is very high."
+   ],
+   [
+    "occurrence",
+    "előfordulás",
+    "Better maintenance will lower the occurrence."
+   ],
+   [
+    "detection",
+    "észlelés",
+    "The new test improves detection."
+   ],
+   [
+    "risk assessment",
+    "kockázatértékelés",
+    "We did a risk assessment before the change."
+   ],
+   [
+    "continual improvement",
+    "folyamatos fejlesztés",
+    "Continual improvement is everybody's job."
+   ],
+   [
+    "management review",
+    "vezetőségi átvizsgálás",
+    "The results will be discussed at the management review."
+   ],
+   [
+    "quality objective",
+    "minőségcél",
+    "Our quality objective is to halve the complaints."
+   ],
+   [
+    "work instruction",
+    "munkautasítás",
+    "The operator did not follow the work instruction."
+   ],
+   [
+    "record",
+    "feljegyzés",
+    "Please keep the record for ten years."
+   ],
+   [
+    "evidence",
+    "bizonyíték",
+    "The auditor asked for objective evidence."
+   ],
+   [
+    "approval",
+    "jóváhagyás",
+    "We are waiting for the drawing approval."
+   ],
+   [
+    "material certificate",
+    "anyagbizonyítvány",
+    "The material certificate is attached to the report."
+   ],
+   [
+    "effectiveness",
+    "eredményesség",
+    "We will verify the effectiveness in three months."
+   ]
+  ]
+ },
+ "gepeszet": {
+  "label": "Gépészet és gyártás",
+  "words": [
+   [
+    "forging",
+    "kovácsolás",
+    "Forging improves the strength of the part."
+   ],
+   [
+    "sheet metal",
+    "lemezanyag",
+    "We cut the sheet metal with a laser."
+   ],
+   [
+    "deep drawing",
+    "mélyhúzás",
+    "This shape is made by deep drawing."
+   ],
+   [
+    "press",
+    "sajtó",
+    "The press was stopped for maintenance."
+   ],
+   [
+    "die",
+    "süllyeszték, sajtolószerszám",
+    "The die is worn and must be replaced."
+   ],
+   [
+    "punch",
+    "lyukasztó bélyeg",
+    "The punch broke during the second shift."
+   ],
+   [
+    "blank",
+    "előgyártmány, teríték",
+    "Each blank is heated before pressing."
+   ],
+   [
+    "dished end",
+    "edényfenék",
+    "The dished end will be welded to the shell."
+   ],
+   [
+    "pressure vessel",
+    "nyomástartó edény",
+    "Every pressure vessel needs a pressure test."
+   ],
+   [
+    "heat treatment",
+    "hőkezelés",
+    "The parts go to heat treatment tomorrow."
+   ],
+   [
+    "annealing",
+    "lágyítás",
+    "Annealing makes the material softer."
+   ],
+   [
+    "quenching",
+    "edzés",
+    "After quenching, the steel is very hard."
+   ],
+   [
+    "tempering",
+    "megeresztés",
+    "Tempering reduces the brittleness."
+   ],
+   [
+    "normalizing",
+    "normalizálás",
+    "Normalizing gives a more uniform structure."
+   ],
+   [
+    "hardness",
+    "keménység",
+    "We measured the hardness at three points."
+   ],
+   [
+    "tensile strength",
+    "szakítószilárdság",
+    "The tensile strength meets the standard."
+   ],
+   [
+    "yield strength",
+    "folyáshatár",
+    "The yield strength is slightly too low."
+   ],
+   [
+    "elongation",
+    "nyúlás",
+    "The elongation was twenty-five percent."
+   ],
+   [
+    "impact test",
+    "ütővizsgálat",
+    "The impact test was done at minus twenty degrees."
+   ],
+   [
+    "weld seam",
+    "hegesztési varrat",
+    "We found a defect in the weld seam."
+   ],
+   [
+    "welder",
+    "hegesztő",
+    "The welder has a valid qualification."
+   ],
+   [
+    "filler metal",
+    "hozaganyag",
+    "The filler metal must match the base material."
+   ],
+   [
+    "base material",
+    "alapanyag",
+    "The base material is stainless steel."
+   ],
+   [
+    "crack",
+    "repedés",
+    "The ultrasonic test showed a crack."
+   ],
+   [
+    "porosity",
+    "porozitás",
+    "Too much porosity was found in the weld."
+   ],
+   [
+    "inclusion",
+    "zárvány",
+    "There is a small inclusion near the surface."
+   ],
+   [
+    "burr",
+    "sorja",
+    "Please remove the burr from the edge."
+   ],
+   [
+    "dent",
+    "horpadás",
+    "The part has a dent from transport."
+   ],
+   [
+    "scratch",
+    "karcolás",
+    "The customer complained about a deep scratch."
+   ],
+   [
+    "wall thickness",
+    "falvastagság",
+    "The minimum wall thickness is eight millimetres."
+   ],
+   [
+    "diameter",
+    "átmérő",
+    "What is the outside diameter?"
+   ],
+   [
+    "radius",
+    "sugár",
+    "The radius is smaller than on the drawing."
+   ],
+   [
+    "surface roughness",
+    "felületi érdesség",
+    "The surface roughness is within the limit."
+   ],
+   [
+    "drawing",
+    "műszaki rajz",
+    "Which revision of the drawing do you have?"
+   ],
+   [
+    "dimension",
+    "méret",
+    "This dimension is critical for assembly."
+   ],
+   [
+    "caliper",
+    "tolómérő",
+    "I measured it with a caliper."
+   ],
+   [
+    "micrometer",
+    "mikrométer",
+    "Use a micrometer for this tight tolerance."
+   ],
+   [
+    "gauge",
+    "idomszer, mérce",
+    "The gauge does not go through the hole."
+   ],
+   [
+    "lathe",
+    "eszterga",
+    "The flange is machined on a lathe."
+   ],
+   [
+    "milling machine",
+    "marógép",
+    "The milling machine is booked all week."
+   ],
+   [
+    "drilling",
+    "fúrás",
+    "Drilling is the last operation."
+   ],
+   [
+    "grinding",
+    "köszörülés",
+    "Grinding removed the surface defect."
+   ],
+   [
+    "thread",
+    "menet",
+    "The thread is damaged."
+   ],
+   [
+    "bolt",
+    "csavar",
+    "One bolt is missing from the cover."
+   ],
+   [
+    "nut",
+    "anya",
+    "Tighten the nut with a torque wrench."
+   ],
+   [
+    "washer",
+    "alátét",
+    "Put a washer under the nut."
+   ],
+   [
+    "bearing",
+    "csapágy",
+    "The bearing is making a strange noise."
+   ],
+   [
+    "gear",
+    "fogaskerék",
+    "The gear was changed last month."
+   ],
+   [
+    "spring",
+    "rugó",
+    "The spring has lost its force."
+   ],
+   [
+    "lubricant",
+    "kenőanyag",
+    "Check the lubricant level every week."
+   ],
+   [
+    "non-destructive testing",
+    "roncsolásmentes vizsgálat",
+    "Non-destructive testing does not damage the part."
+   ],
+   [
+    "ultrasonic testing",
+    "ultrahangos vizsgálat",
+    "Ultrasonic testing can find internal defects."
+   ],
+   [
+    "penetrant testing",
+    "folyadékbehatolásos vizsgálat",
+    "Penetrant testing shows surface cracks."
+   ]
+  ]
+ },
+ "hetkoznapi": {
+  "label": "Hétköznapi és munkahelyi",
+  "words": [
+   [
+    "appointment",
+    "időpont, találkozó",
+    "I have an appointment at three o'clock."
+   ],
+   [
+    "deadline",
+    "határidő",
+    "We cannot miss this deadline."
+   ],
+   [
+    "schedule",
+    "ütemterv",
+    "The audit schedule has changed."
+   ],
+   [
+    "postpone",
+    "elhalaszt",
+    "Can we postpone the meeting until Thursday?"
+   ],
+   [
+    "available",
+    "elérhető",
+    "Are you available tomorrow morning?"
+   ],
+   [
+    "agree",
+    "egyetért",
+    "I agree with your proposal."
+   ],
+   [
+    "disagree",
+    "nem ért egyet",
+    "I am afraid I disagree."
+   ],
+   [
+    "suggest",
+    "javasol",
+    "I suggest checking the data again."
+   ],
+   [
+    "explain",
+    "elmagyaráz",
+    "Could you explain the problem in detail?"
+   ],
+   [
+    "repeat",
+    "megismétel",
+    "Could you repeat that, please?"
+   ],
+   [
+    "attach",
+    "csatol",
+    "I will attach the photos to my email."
+   ],
+   [
+    "forward",
+    "továbbít",
+    "Please forward this message to the buyer."
+   ],
+   [
+    "meeting",
+    "megbeszélés",
+    "The meeting starts in ten minutes."
+   ],
+   [
+    "by the way",
+    "mellesleg",
+    "By the way, did you see the new report?"
+   ],
+   [
+    "as soon as possible",
+    "amint lehet",
+    "Please reply as soon as possible."
+   ],
+   [
+    "look forward to",
+    "alig vár valamit",
+    "I look forward to hearing from you."
+   ],
+   [
+    "run out of",
+    "kifogy valamiből",
+    "We have run out of labels."
+   ],
+   [
+    "figure out",
+    "rájön, kitalál",
+    "We need to figure out what went wrong."
+   ],
+   [
+    "put off",
+    "halogat",
+    "Do not put off this task again."
+   ],
+   [
+    "find out",
+    "megtud",
+    "I will find out who changed the setting."
+   ],
+   [
+    "set up",
+    "beállít, felállít",
+    "Let's set up a call with the customer."
+   ],
+   [
+    "turn down",
+    "visszautasít",
+    "They had to turn down our request."
+   ],
+   [
+    "fill in",
+    "kitölt",
+    "Please fill in this form."
+   ],
+   [
+    "point out",
+    "rámutat",
+    "The auditor pointed out two weaknesses."
+   ],
+   [
+    "take over",
+    "átvesz",
+    "My colleague will take over this project."
+   ],
+   [
+    "traffic jam",
+    "forgalmi dugó",
+    "I am stuck in a traffic jam."
+   ],
+   [
+    "petrol station",
+    "benzinkút",
+    "Let's stop at the next petrol station."
+   ],
+   [
+    "receipt",
+    "nyugta",
+    "Keep the receipt for your expenses."
+   ],
+   [
+    "refund",
+    "visszatérítés",
+    "The hotel gave me a refund."
+   ],
+   [
+    "neighbour",
+    "szomszéd",
+    "Our neighbour works night shifts."
+   ]
+  ]
+ },
+ "epitoipar": {
+  "label": "Építőipar és munka",
+  "words": [
+   [
+    "throughout",
+    "keresztül, végig"
+   ],
+   [
+    "course",
+    "tanfolyam, irányvonal"
+   ],
+   [
+    "finally",
+    "végül"
+   ],
+   [
+    "get on well",
+    "jól kijönni (valakivel)"
+   ],
+   [
+    "figures",
+    "számadatok"
+   ],
+   [
+    "hand out",
+    "kiosztani"
+   ],
+   [
+    "players",
+    "szereplők"
+   ],
+   [
+    "rehearse",
+    "próbálni"
+   ],
+   [
+    "twisted",
+    "kicsavarodott"
+   ],
+   [
+    "sacrifice",
+    "áldozat"
+   ],
+   [
+    "earn a lot less",
+    "sokkal kevesebbet keresni"
+   ],
+   [
+    "carry on",
+    "folytatni"
+   ],
+   [
+    "have a good head for heights",
+    "jól bírja a magasságot"
+   ],
+   [
+    "generally",
+    "általánosságban"
+   ],
+   [
+    "descend",
+    "leereszkedik, csökken"
+   ],
+   [
+    "erecting",
+    "felállítás"
+   ],
+   [
+    "steel",
+    "acél"
+   ],
+   [
+    "frame",
+    "keret"
+   ],
+   [
+    "storey",
+    "emelet"
+   ],
+   [
+    "trade",
+    "szakma"
+   ],
+   [
+    "girders",
+    "tartógerendák"
+   ],
+   [
+    "wear and tear",
+    "kopás, elhasználódás"
+   ],
+   [
+    "enormous",
+    "óriási"
+   ],
+   [
+    "outlets",
+    "üzletek"
+   ],
+   [
+    "weird",
+    "furcsa"
+   ],
+   [
+    "get used to",
+    "hozzászokni"
+   ],
+   [
+    "labour",
+    "munkaerő"
+   ],
+   [
+    "bleach",
+    "fehérítő"
+   ],
+   [
+    "iron",
+    "vasaló"
+   ],
+   [
+    "extractor fan",
+    "szagelszívó"
+   ],
+   [
+    "tumble drier",
+    "szárítógép"
+   ],
+   [
+    "lawn mower",
+    "fűnyíró"
+   ],
+   [
+    "ruin it",
+    "tönkretenni"
+   ],
+   [
+    "sweep",
+    "söpörni"
+   ]
+  ]
+ },
+ "nyelvtan": {
+  "label": "Nyelvtan és kifejezések",
+  "words": [
+   [
+    "already",
+    "már"
+   ],
+   [
+    "almost",
+    "majdnem"
+   ],
+   [
+    "nearly",
+    "majdnem"
+   ],
+   [
+    "just",
+    "csak, éppen, most"
+   ],
+   [
+    "washing up",
+    "mosogatás"
+   ],
+   [
+    "resigned",
+    "lemondott"
+   ],
+   [
+    "resignation",
+    "lemondás"
+   ],
+   [
+    "announce",
+    "bejelenteni"
+   ],
+   [
+    "I would have liked to be an astronaut",
+    "Szerettem volna űrhajós lenni"
+   ],
+   [
+    "They have to have good physical condition",
+    "Jó fizikai állapotban kell lenniük"
+   ],
+   [
+    "such thing as",
+    "olyan dolog, mint"
+   ],
+   [
+    "chase",
+    "üldözni"
+   ],
+   [
+    "as it happened",
+    "ahogy az megtörtént"
+   ],
+   [
+    "come across",
+    "belebotlani, véletlenül rátalálni"
+   ],
+   [
+    "ad / advert / advertisement",
+    "hirdetés"
+   ],
+   [
+    "to end up",
+    "végül kikötni valahol"
+   ],
+   [
+    "whether",
+    "vajon"
+   ],
+   [
+    "particularly",
+    "különösen"
+   ],
+   [
+    "nasty",
+    "aljas, csúnya"
+   ],
+   [
+    "pretty",
+    "meglehetősen"
+   ],
+   [
+    "cut off",
+    "elvágva"
+   ],
+   [
+    "path",
+    "ösvény"
+   ],
+   [
+    "fascinating",
+    "lenyűgöző"
+   ],
+   [
+    "in fact",
+    "valójában"
+   ],
+   [
+    "upset",
+    "felzaklatott"
+   ],
+   [
+    "discussion",
+    "vita"
+   ],
+   [
+    "offered",
+    "felajánlott"
+   ],
+   [
+    "recommend",
+    "ajánl"
+   ],
+   [
+    "irresponsible",
+    "felelőtlen"
+   ],
+   [
+    "witness",
+    "tanú"
+   ],
+   [
+    "obsessed",
+    "megszállott"
+   ],
+   [
+    "wood",
+    "fa"
+   ],
+   [
+    "will power",
+    "akaraterő"
+   ],
+   [
+    "express",
+    "kifejez"
+   ],
+   [
+    "resist",
+    "ellenállni"
+   ],
+   [
+    "resistance",
+    "ellenállás"
+   ],
+   [
+    "assemble",
+    "összeszerel"
+   ],
+   [
+    "skillful",
+    "ügyes"
+   ],
+   [
+    "adapt",
+    "alkalmazkodni"
+   ],
+   [
+    "attempt",
+    "kísérlet, megkísérelni"
+   ],
+   [
+    "bubble",
+    "buborék"
+   ],
+   [
+    "increase",
+    "növekedni"
+   ],
+   [
+    "decrease",
+    "csökkenni"
+   ],
+   [
+    "loss",
+    "veszteség"
+   ],
+   [
+    "cancel",
+    "lemondani"
+   ],
+   [
+    "unless",
+    "hacsak nem"
+   ],
+   [
+    "vacation",
+    "vakáció"
+   ],
+   [
+    "examples",
+    "példák"
+   ]
+  ]
+ },
+ "sport": {
+  "label": "Sport és időjárás",
+  "words": [
+   [
+    "wellies",
+    "gumicsizma"
+   ],
+   [
+    "bucket",
+    "vödör"
+   ],
+   [
+    "fishing rod",
+    "horgászbot"
+   ],
+   [
+    "loose (fitting)",
+    "bő szabású"
+   ],
+   [
+    "court",
+    "pálya"
+   ],
+   [
+    "bait",
+    "csali"
+   ],
+   [
+    "referee",
+    "bíró"
+   ],
+   [
+    "slipped",
+    "elcsúszott"
+   ],
+   [
+    "football pitch",
+    "futballpálya"
+   ],
+   [
+    "combat sport",
+    "küzdősport"
+   ],
+   [
+    "pass",
+    "passz"
+   ],
+   [
+    "behaviour",
+    "viselkedés"
+   ],
+   [
+    "discipline",
+    "fegyelem"
+   ],
+   [
+    "team spirit",
+    "csapatszellem"
+   ],
+   [
+    "cockroach",
+    "csótány"
+   ],
+   [
+    "intellectually",
+    "szellemileg"
+   ],
+   [
+    "moving",
+    "megható"
+   ],
+   [
+    "scuba diving",
+    "búvárkodás"
+   ],
+   [
+    "scorching",
+    "perzselő"
+   ],
+   [
+    "harmless",
+    "ártalmatlan"
+   ],
+   [
+    "javelin",
+    "gerelyhajítás"
+   ],
+   [
+    "shot put",
+    "súlylökés"
+   ],
+   [
+    "long jump",
+    "távolugrás"
+   ],
+   [
+    "high jump",
+    "magasugrás"
+   ],
+   [
+    "pole jump",
+    "rúdugrás"
+   ],
+   [
+    "breeze",
+    "szellő"
+   ],
+   [
+    "thunder",
+    "mennydörgés"
+   ],
+   [
+    "lightning",
+    "villámlás"
+   ],
+   [
+    "showers",
+    "zápor"
+   ],
+   [
+    "drought",
+    "aszály"
+   ],
+   [
+    "drizzle",
+    "szitáló eső"
+   ],
+   [
+    "hail",
+    "jégeső"
+   ],
+   [
+    "sacks",
+    "zsákok"
+   ],
+   [
+    "sweep",
+    "söpör"
+   ],
+   [
+    "wedge",
+    "ék"
+   ],
+   [
+    "stony",
+    "köves"
+   ],
+   [
+    "landscape",
+    "táj"
+   ],
+   [
+    "climate",
+    "éghajlat"
+   ],
+   [
+    "mountain range",
+    "hegylánc"
+   ],
+   [
+    "coast",
+    "part"
+   ],
+   [
+    "income",
+    "jövedelem"
+   ],
+   [
+    "industry",
+    "ipar"
+   ],
+   [
+    "agriculture",
+    "mezőgazdaság"
+   ],
+   [
+    "excellently",
+    "kiválóan"
+   ],
+   [
+    "rain",
+    "eső"
+   ],
+   [
+    "snow",
+    "hó"
+   ],
+   [
+    "chilly",
+    "hűvös"
+   ],
+   [
+    "spring",
+    "tavasz"
+   ],
+   [
+    "foggy",
+    "ködös"
+   ],
+   [
+    "storm",
+    "vihar"
+   ],
+   [
+    "sunshine / shining",
+    "napsütés"
+   ],
+   [
+    "windy",
+    "szeles"
+   ],
+   [
+    "icy",
+    "jeges"
+   ],
+   [
+    "cloudy",
+    "felhős"
+   ],
+   [
+    "landing card",
+    "(légi) beutazási kártya"
+   ]
+  ]
+ },
+ "egeszsegugy": {
+  "label": "Egészségügy",
+  "words": [
+   [
+    "helpless",
+    "tehetetlen"
+   ],
+   [
+    "masseur",
+    "masszőr"
+   ],
+   [
+    "thread",
+    "fonál, cérna"
+   ],
+   [
+    "chew",
+    "rágni"
+   ],
+   [
+    "clove",
+    "szegfűszeg"
+   ],
+   [
+    "wisdom tooth",
+    "bölcsességfog"
+   ],
+   [
+    "cavity",
+    "lyuk a fogon"
+   ],
+   [
+    "tartar",
+    "fogkő"
+   ],
+   [
+    "jaw",
+    "állkapocs"
+   ],
+   [
+    "common",
+    "gyakori"
+   ],
+   [
+    "disease",
+    "betegség"
+   ],
+   [
+    "spine",
+    "gerinc"
+   ],
+   [
+    "heart attack",
+    "szívroham"
+   ],
+   [
+    "nervous breakdown",
+    "idegösszeomlás"
+   ],
+   [
+    "suffer from",
+    "szenved valamitől"
+   ],
+   [
+    "swollen glands",
+    "duzzadt mirigyek"
+   ],
+   [
+    "tonsillitis",
+    "mandulagyulladás"
+   ],
+   [
+    "bronchitis",
+    "hörghurut"
+   ],
+   [
+    "chicken pox",
+    "bárányhimlő"
+   ],
+   [
+    "scarlet fever",
+    "skarlát"
+   ],
+   [
+    "mumps",
+    "mumpsz"
+   ],
+   [
+    "measles",
+    "kanyaró"
+   ],
+   [
+    "self-service",
+    "önkiszolgáló"
+   ],
+   [
+    "promise",
+    "megígér"
+   ],
+   [
+    "market",
+    "piac"
+   ],
+   [
+    "organic",
+    "bio"
+   ],
+   [
+    "sip",
+    "korty"
+   ],
+   [
+    "prescribe",
+    "felírni"
+   ],
+   [
+    "prescription",
+    "recept"
+   ],
+   [
+    "sickness benefit",
+    "táppénz"
+   ],
+   [
+    "concussion",
+    "agyrázkódás"
+   ],
+   [
+    "ligament",
+    "ínszalag"
+   ],
+   [
+    "plaster",
+    "gipsz"
+   ],
+   [
+    "tonsil",
+    "mandula"
+   ],
+   [
+    "collapse",
+    "összeesni"
+   ],
+   [
+    "inflammation",
+    "gyulladás"
+   ],
+   [
+    "ribs",
+    "bordák"
+   ],
+   [
+    "scar",
+    "heg"
+   ],
+   [
+    "symptom",
+    "tünet"
+   ],
+   [
+    "deviated septum",
+    "orrsövényferdülés"
+   ],
+   [
+    "anticoagulant",
+    "véralvadásgátló"
+   ]
+  ]
+ },
+ "etel": {
+  "label": "Étel és konyha",
+  "words": [
+   [
+    "fizzy",
+    "szénsavas"
+   ],
+   [
+    "flour",
+    "liszt"
+   ],
+   [
+    "breadcrumbs",
+    "zsemlemorzsa"
+   ],
+   [
+    "roast",
+    "piríts"
+   ],
+   [
+    "put aside",
+    "félretenni"
+   ],
+   [
+    "celery",
+    "zeller"
+   ],
+   [
+    "carrot",
+    "répa"
+   ],
+   [
+    "lentil",
+    "lencse"
+   ],
+   [
+    "asparagus",
+    "spárga"
+   ],
+   [
+    "curse",
+    "átok"
+   ],
+   [
+    "course",
+    "fogás"
+   ],
+   [
+    "beef brisket",
+    "marhaszegy"
+   ],
+   [
+    "sorrel",
+    "sóska"
+   ],
+   [
+    "portion",
+    "adag"
+   ],
+   [
+    "lay the table",
+    "megteríteni"
+   ],
+   [
+    "tablecloth",
+    "terítő"
+   ],
+   [
+    "dinner plate",
+    "laposstányér"
+   ],
+   [
+    "soup plate",
+    "leveses tál"
+   ],
+   [
+    "napkin",
+    "szalvéta"
+   ],
+   [
+    "main course",
+    "főfogás"
+   ],
+   [
+    "pork",
+    "disznóhús"
+   ],
+   [
+    "beef",
+    "marhahús"
+   ],
+   [
+    "vegetable sauce",
+    "főzelék"
+   ],
+   [
+    "garnish",
+    "köret, díszítés"
+   ],
+   [
+    "mashed",
+    "püré"
+   ],
+   [
+    "pasta",
+    "tészta"
+   ],
+   [
+    "poppy seed",
+    "mákos tészta"
+   ],
+   [
+    "cottage cheese",
+    "túró"
+   ],
+   [
+    "sponge cake",
+    "piskóta"
+   ],
+   [
+    "chestnut",
+    "gesztenye"
+   ],
+   [
+    "plum",
+    "szilva"
+   ],
+   [
+    "tripe",
+    "pacal"
+   ],
+   [
+    "jelly",
+    "kocsonya"
+   ],
+   [
+    "stuffed cabbage",
+    "töltött káposzta"
+   ]
+  ]
+ },
+ "utazas": {
+  "label": "Utazás és repülőtér",
+  "words": [
+   [
+    "boarding pass",
+    "beszálló kártya"
+   ],
+   [
+    "hand luggage",
+    "kézipoggyász"
+   ],
+   [
+    "cabin bag",
+    "kabin táska"
+   ],
+   [
+    "departure lounge",
+    "induló váró"
+   ],
+   [
+    "duty free",
+    "vámmentes áru"
+   ],
+   [
+    "board the plane",
+    "fedélzetre szállni"
+   ],
+   [
+    "foreigners",
+    "külföldiek"
+   ],
+   [
+    "pension",
+    "panzió"
+   ],
+   [
+    "single room",
+    "egyágyas szoba"
+   ],
+   [
+    "double room",
+    "kétágyas szoba"
+   ],
+   [
+    "suite",
+    "lakosztály"
+   ],
+   [
+    "sacrifice",
+    "feláldozni"
+   ],
+   [
+    "get into",
+    "beszáll"
+   ],
+   [
+    "departure board",
+    "indulási tábla"
+   ],
+   [
+    "platform",
+    "vágány"
+   ],
+   [
+    "conductor",
+    "kalauz"
+   ],
+   [
+    "fly – flew – flown",
+    "repül – repült – repült"
+   ],
+   [
+    "swallow",
+    "fecske"
+   ],
+   [
+    "swimming trunks",
+    "úszónadrág"
+   ],
+   [
+    "costume",
+    "fürdőruha"
+   ],
+   [
+    "scarf",
+    "sál"
+   ],
+   [
+    "straw hats",
+    "szalmakalapok"
+   ],
+   [
+    "gloves",
+    "kesztyű"
+   ],
+   [
+    "boots",
+    "csizma"
+   ],
+   [
+    "mittens",
+    "egyujjas kesztyű"
+   ],
+   [
+    "socks",
+    "zokni"
+   ],
+   [
+    "car windscreen",
+    "szélvédő"
+   ],
+   [
+    "tights",
+    "harisnyanadrág"
+   ],
+   [
+    "vest",
+    "trikó"
+   ]
+  ]
+ },
+ "csalad": {
+  "label": "Család és kapcsolatok",
+  "words": [
+   [
+    "fierce",
+    "heves"
+   ],
+   [
+    "expressly",
+    "kifejezetten"
+   ],
+   [
+    "reunited",
+    "egyesített"
+   ],
+   [
+    "pay rise",
+    "fizetésemelés"
+   ],
+   [
+    "praise",
+    "dicséret"
+   ],
+   [
+    "accept",
+    "elfogad"
+   ],
+   [
+    "voice",
+    "hang"
+   ],
+   [
+    "approach",
+    "megközelítés"
+   ],
+   [
+    "department",
+    "osztály"
+   ],
+   [
+    "respect",
+    "tisztelet"
+   ],
+   [
+    "extinguish",
+    "eloltani"
+   ],
+   [
+    "shell",
+    "héj"
+   ],
+   [
+    "fiancé / fiancée",
+    "vőlegény / menyasszony"
+   ],
+   [
+    "bride",
+    "menyasszony"
+   ],
+   [
+    "bridegroom",
+    "vőlegény"
+   ],
+   [
+    "bridal",
+    "esküvői"
+   ],
+   [
+    "topic",
+    "téma"
+   ],
+   [
+    "allow to",
+    "megengedni"
+   ],
+   [
+    "gadget",
+    "eszköz"
+   ],
+   [
+    "spoil",
+    "elkényeztet"
+   ],
+   [
+    "exaggeration",
+    "túlzás"
+   ],
+   [
+    "liberalism",
+    "liberalizmus"
+   ],
+   [
+    "was born",
+    "született"
+   ],
+   [
+    "enthusiastic",
+    "lelkes"
+   ],
+   [
+    "weighed",
+    "mért (súly)"
+   ],
+   [
+    "birth",
+    "születés"
+   ],
+   [
+    "marriage",
+    "házasság"
+   ],
+   [
+    "registry office",
+    "anyakönyvi hivatal"
+   ],
+   [
+    "engagement ring",
+    "eljegyzési gyűrű"
+   ],
+   [
+    "widower / widowed",
+    "özvegy(férfi) / özvegy"
+   ],
+   [
+    "funeral",
+    "temetés"
+   ],
+   [
+    "death",
+    "halál"
+   ],
+   [
+    "divorced",
+    "elvált"
+   ],
+   [
+    "miss",
+    "hiányzik"
+   ],
+   [
+    "unexpected",
+    "váratlan"
+   ],
+   [
+    "split up",
+    "szakít"
+   ],
+   [
+    "cope with",
+    "megbirkózik valamivel"
+   ],
+   [
+    "family",
+    "család"
+   ],
+   [
+    "would you do me a favor",
+    "megtennéd nekem ezt a szívességet"
+   ],
+   [
+    "recommend",
+    "ajánlani"
+   ],
+   [
+    "stir",
+    "kavarni"
+   ],
+   [
+    "refer to",
+    "utalni valamire"
+   ]
+  ]
+ },
+ "iskola": {
+  "label": "Iskola és tanulás",
+  "words": [
+   [
+    "crossroads",
+    "keresztút"
+   ],
+   [
+    "involved",
+    "bevonva"
+   ],
+   [
+    "possible option",
+    "lehetséges opció"
+   ],
+   [
+    "enroll",
+    "beiratkozik"
+   ],
+   [
+    "competition",
+    "verseny"
+   ],
+   [
+    "long term project",
+    "hosszú távú projekt"
+   ],
+   [
+    "strict",
+    "szigorú"
+   ],
+   [
+    "expelled",
+    "kicsapott"
+   ],
+   [
+    "addict",
+    "rabja valaminek"
+   ],
+   [
+    "imprisoned",
+    "bebörtönzött"
+   ],
+   [
+    "afterwards",
+    "ezután"
+   ],
+   [
+    "paralysed",
+    "lebénult"
+   ],
+   [
+    "boarding school",
+    "bentlakásos iskola"
+   ],
+   [
+    "great-grandson",
+    "dédunoka"
+   ],
+   [
+    "loyal",
+    "hűséges"
+   ],
+   [
+    "upbringing",
+    "nevelés"
+   ],
+   [
+    "modest",
+    "szerény"
+   ],
+   [
+    "qualification",
+    "képesítés"
+   ],
+   [
+    "plenty of experience",
+    "sok tapasztalat"
+   ],
+   [
+    "forecast",
+    "előrejelzés"
+   ],
+   [
+    "greengrocers",
+    "zöldségesek"
+   ],
+   [
+    "we had better",
+    "jobb, ha…"
+   ]
+  ]
+ },
+ "bunugy": {
+  "label": "Bűnügy",
+  "words": [
+   [
+    "bank robbery",
+    "bankrablás"
+   ],
+   [
+    "victim",
+    "áldozat"
+   ],
+   [
+    "bend",
+    "kanyar"
+   ],
+   [
+    "gets scared",
+    "megijed"
+   ],
+   [
+    "manage",
+    "sikerül"
+   ],
+   [
+    "conspiracy theories",
+    "összeesküvés-elméletek"
+   ],
+   [
+    "satellite",
+    "műhold"
+   ],
+   [
+    "biased",
+    "elfogult"
+   ],
+   [
+    "shipwrecked",
+    "hajótörött"
+   ],
+   [
+    "member of a council",
+    "tanácstag"
+   ],
+   [
+    "intention",
+    "szándék"
+   ],
+   [
+    "intentional",
+    "szándékos"
+   ],
+   [
+    "intentionally",
+    "szándékosan"
+   ],
+   [
+    "take advantage of him",
+    "kihasználni őt"
+   ],
+   [
+    "careless",
+    "figyelmetlen"
+   ]
+  ]
+ },
+ "otthon": {
+  "label": "Otthon és háztartás",
+  "words": [
+   [
+    "green belt",
+    "zöldövezet"
+   ],
+   [
+    "pastry shop",
+    "süteményes bolt"
+   ],
+   [
+    "balcony",
+    "erkély"
+   ],
+   [
+    "cellar",
+    "pince"
+   ],
+   [
+    "terrace",
+    "terasz"
+   ],
+   [
+    "fine art",
+    "képzőművészet"
+   ],
+   [
+    "spa",
+    "wellness"
+   ],
+   [
+    "funicular",
+    "siklóvasút"
+   ],
+   [
+    "pedestrian street",
+    "sétálóutca"
+   ],
+   [
+    "oven",
+    "sütő"
+   ],
+   [
+    "sink",
+    "mosogató"
+   ],
+   [
+    "relatives",
+    "rokonok"
+   ],
+   [
+    "attitude",
+    "hozzáállás"
+   ],
+   [
+    "public transport",
+    "tömegközlekedés"
+   ],
+   [
+    "excursions",
+    "kirándulások"
+   ],
+   [
+    "comb",
+    "fésű"
+   ],
+   [
+    "leisure",
+    "szabadidő"
+   ],
+   [
+    "reliable",
+    "megbízható"
+   ],
+   [
+    "delay",
+    "késés"
+   ],
+   [
+    "give it up",
+    "feladni"
+   ],
+   [
+    "it worries",
+    "aggaszt"
+   ],
+   [
+    "collect",
+    "begyűjteni"
+   ],
+   [
+    "dishwasher",
+    "mosogatógép"
+   ],
+   [
+    "unpack",
+    "kicsomagolni"
+   ],
+   [
+    "mobile",
+    "mobil"
+   ],
+   [
+    "internet",
+    "internet"
+   ],
+   [
+    "email",
+    "email"
+   ],
+   [
+    "computer",
+    "számítógép"
+   ],
+   [
+    "television",
+    "televízió"
+   ],
+   [
+    "rocket",
+    "rakéta"
+   ],
+   [
+    "space exploration",
+    "űrkutatás"
+   ],
+   [
+    "out of date",
+    "elavult"
+   ],
+   [
+    "habit",
+    "szokás"
+   ],
+   [
+    "absorb",
+    "elnyelni"
+   ],
+   [
+    "passion",
+    "szenvedély"
+   ],
+   [
+    "hectic",
+    "hektikus"
+   ],
+   [
+    "advert / advertisement",
+    "hirdetés / reklám"
+   ]
+  ]
+ },
+ "tarsadalom": {
+  "label": "Társadalom és politika",
+  "words": [
+   [
+    "allegedly",
+    "állítólag"
+   ],
+   [
+    "victim",
+    "áldozat"
+   ],
+   [
+    "jury",
+    "esküdtszék"
+   ],
+   [
+    "petty",
+    "jelentéktelen"
+   ],
+   [
+    "judge",
+    "bíró"
+   ],
+   [
+    "assume",
+    "feltételezni"
+   ],
+   [
+    "belong to",
+    "tartozni valahová"
+   ],
+   [
+    "responsible",
+    "felelős"
+   ],
+   [
+    "browsed",
+    "böngészett"
+   ],
+   [
+    "label",
+    "címke"
+   ],
+   [
+    "devastated",
+    "letarolt, lerombolt"
+   ],
+   [
+    "admitted",
+    "beismerte"
+   ],
+   [
+    "defeated",
+    "legyőzött"
+   ],
+   [
+    "accomplice",
+    "bűntárs"
+   ],
+   [
+    "accompany",
+    "elkísérni"
+   ],
+   [
+    "homegrown",
+    "hazai, saját termesztésű"
+   ],
+   [
+    "annual",
+    "éves"
+   ],
+   [
+    "attending",
+    "jelenlévő"
+   ],
+   [
+    "instinct",
+    "ösztön"
+   ],
+   [
+    "rely on",
+    "hagyatkozni valakire"
+   ],
+   [
+    "sparks",
+    "szikrák"
+   ],
+   [
+    "splinter",
+    "szilánk"
+   ],
+   [
+    "trout",
+    "pisztráng"
+   ],
+   [
+    "conscious",
+    "eszméleténél lévő"
+   ],
+   [
+    "ordeal",
+    "megpróbáltatás"
+   ],
+   [
+    "electrocuted",
+    "áramütést kapott"
+   ],
+   [
+    "particular",
+    "különleges"
+   ],
+   [
+    "benefit",
+    "előny"
+   ],
+   [
+    "distract",
+    "elterelni (a figyelmet)"
+   ],
+   [
+    "participate",
+    "részt venni"
+   ],
+   [
+    "privilege",
+    "kiváltság"
+   ],
+   [
+    "worthwhile",
+    "érdemes"
+   ],
+   [
+    "useless",
+    "haszontalan"
+   ],
+   [
+    "exclude",
+    "kizárni"
+   ],
+   [
+    "capital",
+    "tőke / főváros"
+   ],
+   [
+    "identify",
+    "azonosítani"
+   ],
+   [
+    "effect",
+    "hatás"
+   ],
+   [
+    "for example",
+    "például"
+   ],
+   [
+    "excuse",
+    "kifogás"
+   ],
+   [
+    "corporal punishment",
+    "testi fenyítés"
+   ],
+   [
+    "foster parents",
+    "nevelőszülők"
+   ],
+   [
+    "purpose",
+    "cél"
+   ],
+   [
+    "toll",
+    "útdíj"
+   ],
+   [
+    "ingredients",
+    "összetevők"
+   ],
+   [
+    "responsibility",
+    "felelősség"
+   ],
+   [
+    "suburb",
+    "külváros"
+   ],
+   [
+    "numerous",
+    "számos"
+   ],
+   [
+    "occasion",
+    "alkalom"
+   ],
+   [
+    "counsellor",
+    "tanácsadó"
+   ],
+   [
+    "occasionally",
+    "alkalmanként"
+   ],
+   [
+    "get back",
+    "visszakapni"
+   ],
+   [
+    "delivered",
+    "kézbesített"
+   ],
+   [
+    "lawyer",
+    "ügyvéd"
+   ],
+   [
+    "reduced",
+    "csökkentett"
+   ]
+  ]
+ },
+ "technologia": {
+  "label": "Technológia és természet",
+  "words": [
+   [
+    "mercury",
+    "higany"
+   ],
+   [
+    "consist of",
+    "áll valamiből"
+   ],
+   [
+    "coldest",
+    "leghidegebb"
+   ],
+   [
+    "observable",
+    "megfigyelhető"
+   ],
+   [
+    "directions",
+    "irányok"
+   ],
+   [
+    "planets",
+    "bolygók"
+   ],
+   [
+    "precious",
+    "értékes"
+   ],
+   [
+    "explanation",
+    "magyarázat"
+   ],
+   [
+    "gradual warming",
+    "fokozatos melegedés"
+   ],
+   [
+    "connected to",
+    "kapcsolódik"
+   ],
+   [
+    "depend on",
+    "függ valamitől"
+   ],
+   [
+    "interested in art",
+    "érdeklődik a művészet iránt"
+   ],
+   [
+    "addition (in addition)",
+    "hozzáadás (ráadásul)"
+   ],
+   [
+    "suitable",
+    "megfelelő"
+   ],
+   [
+    "confident",
+    "magabiztos"
+   ],
+   [
+    "exist",
+    "létezik"
+   ],
+   [
+    "evaporate",
+    "elpárolog"
+   ],
+   [
+    "covered",
+    "fedett"
+   ],
+   [
+    "shaft",
+    "tengely"
+   ],
+   [
+    "rotate",
+    "forog"
+   ],
+   [
+    "permanently",
+    "folyamatosan"
+   ],
+   [
+    "involve",
+    "bevonni"
+   ],
+   [
+    "unfit",
+    "alkalmatlan"
+   ],
+   [
+    "collapse",
+    "összeomlik"
+   ],
+   [
+    "suburban train",
+    "elővárosi vonat"
+   ],
+   [
+    "trolley",
+    "kiskocsi"
+   ],
+   [
+    "vehicle",
+    "jármű"
+   ],
+   [
+    "fine (bírság)",
+    "bírság"
+   ],
+   [
+    "escalator",
+    "mozgólépcső"
+   ],
+   [
+    "environment",
+    "környezet"
+   ]
+  ]
+ },
+ "fogalmazas": {
+  "label": "Irányított fogalmazás – esszék",
+  "words": [
+   [
+    "a purpose",
+    "cél"
+   ],
+   [
+    "a recipe for paella",
+    "recept a paellához"
+   ],
+   [
+    "a problem with central heating",
+    "probléma a központi fűtéssel"
+   ],
+   [
+    "very famous for the skyscraper",
+    "híres a felhőkarcolóról"
+   ],
+   [
+    "afraid of spiders",
+    "fél a pókoktól"
+   ],
+   [
+    "dare",
+    "mer"
+   ],
+   [
+    "different from my sister",
+    "különbözik a nővéremtől"
+   ],
+   [
+    "grateful",
+    "hálás"
+   ],
+   [
+    "would you mind",
+    "zavarná-e"
+   ],
+   [
+    "unaware",
+    "nem tudatában van"
+   ],
+   [
+    "foundation",
+    "alapítvány"
+   ],
+   [
+    "compassion",
+    "együttérzés"
+   ],
+   [
+    "possibility",
+    "lehetőség"
+   ],
+   [
+    "pros/cons",
+    "előnyök/hátrányok"
+   ],
+   [
+    "guide dog",
+    "vakvezető kutya"
+   ],
+   [
+    "obsessed",
+    "megszállott"
+   ],
+   [
+    "wood",
+    "fa"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "level": 1,
+  "q": "How was your morning?",
+  "model": "It was quite busy, but everything went well."
+ },
+ {
+  "level": 1,
+  "q": "What do you do at work?",
+  "model": "I am responsible for quality in a manufacturing company."
+ },
+ {
+  "level": 1,
+  "q": "What did you do last weekend?",
+  "model": "I spent some time with my family and had a rest."
+ },
+ {
+  "level": 1,
+  "q": "What do you like about your job?",
+  "model": "I like solving problems with my team."
+ },
+ {
+  "level": 1,
+  "q": "Where would you like to travel?",
+  "model": "I would like to visit Sweden because of the nature."
+ },
+ {
+  "level": 1,
+  "q": "What are you going to do today?",
+  "model": "I am going to check some reports and attend a meeting."
+ },
+ {
+  "level": 2,
+  "q": "How do you handle a customer complaint?",
+  "model": "First we take a containment action, then we look for the root cause."
+ },
+ {
+  "level": 2,
+  "q": "What happens during an audit?",
+  "model": "The auditor asks questions and looks for objective evidence."
+ },
+ {
+  "level": 2,
+  "q": "Have you ever had a serious problem with a supplier?",
+  "model": "Yes, once the material was wrong, so we blocked the whole batch."
+ },
+ {
+  "level": 2,
+  "q": "How do you find the root cause of a problem?",
+  "model": "We usually ask why several times and check the data."
+ },
+ {
+  "level": 2,
+  "q": "What would you change at your workplace if you could?",
+  "model": "If I could, I would reduce the amount of paperwork."
+ },
+ {
+  "level": 2,
+  "q": "Why is calibration important?",
+  "model": "Without calibration we cannot trust our measurements."
+ },
+ {
+  "level": 3,
+  "q": "How would you convince a customer to accept a small deviation?",
+  "model": "I would explain the risk honestly and support it with a calculation."
+ },
+ {
+  "level": 3,
+  "q": "What makes a good quality manager?",
+  "model": "A good quality manager listens carefully and makes decisions based on facts."
+ },
+ {
+  "level": 3,
+  "q": "To what extent can all defects be prevented?",
+  "model": "Not completely, but good planning can prevent most of them."
+ },
+ {
+  "level": 3,
+  "q": "Tell me about a decision that you would make differently now.",
+  "model": "Looking back, I would have involved the team much earlier."
+ }
+]

@@ -1,0 +1,463 @@
+[
+ {
+  "id": "morning",
+  "level": 1,
+  "title": "A busy morning",
+  "words": [
+   [
+    "deadline",
+    "határidő"
+   ],
+   [
+    "traffic jam",
+    "forgalmi dugó"
+   ],
+   [
+    "postpone",
+    "elhalaszt"
+   ]
+  ],
+  "text": "Peter left home early because he had an important deadline. On the way to work, he got stuck in a traffic jam. He called his colleague Anna and asked her to postpone the morning meeting. Anna said it was no problem. The meeting was moved to eleven o'clock. When Peter finally arrived, he had enough time to finish his report and drink a cup of coffee.",
+  "questions": [
+   {
+    "q": "Why was Peter late?",
+    "a": "He was stuck in a traffic jam.",
+    "keys": [
+     "traffic",
+     "jam"
+    ]
+   },
+   {
+    "q": "What did he ask Anna to do?",
+    "a": "He asked her to postpone the meeting.",
+    "keys": [
+     "postpone",
+     "move"
+    ]
+   },
+   {
+    "q": "What time was the new meeting?",
+    "a": "At eleven o'clock.",
+    "keys": [
+     "eleven",
+     "11"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hotel",
+  "level": 1,
+  "title": "At the hotel",
+  "words": [
+   [
+    "available",
+    "elérhető, szabad"
+   ],
+   [
+    "receipt",
+    "nyugta"
+   ],
+   [
+    "refund",
+    "visszatérítés"
+   ]
+  ],
+  "text": "Eva arrived at her hotel late in the evening. She had booked a single room, but the receptionist could not find her name. After a few minutes, he said that only a double room was available. Eva was tired, so she accepted it at the same price. In the morning, she noticed that she had paid twice. The hotel apologised, gave her a refund and sent her a new receipt.",
+  "questions": [
+   {
+    "q": "What room had Eva booked?",
+    "a": "She had booked a single room.",
+    "keys": [
+     "single"
+    ]
+   },
+   {
+    "q": "What problem did she notice in the morning?",
+    "a": "She had paid twice.",
+    "keys": [
+     "twice",
+     "two times",
+     "double"
+    ]
+   },
+   {
+    "q": "What did the hotel give her?",
+    "a": "The hotel gave her a refund.",
+    "keys": [
+     "refund",
+     "money",
+     "receipt"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "delivery",
+  "level": 1,
+  "title": "A late delivery",
+  "words": [
+   [
+    "supplier",
+    "beszállító"
+   ],
+   [
+    "batch",
+    "gyártási tétel"
+   ],
+   [
+    "material certificate",
+    "anyagbizonyítvány"
+   ]
+  ],
+  "text": "On Monday, a supplier delivered a batch of steel plates. Tom checked the documents and saw that the material certificate was missing. He did not want to use the plates without it. He sent an email to the supplier and marked the batch with a red label. The certificate arrived the next afternoon. Tom compared the numbers, and after that production could start.",
+  "questions": [
+   {
+    "q": "What was missing?",
+    "a": "The material certificate was missing.",
+    "keys": [
+     "certificate"
+    ]
+   },
+   {
+    "q": "How did Tom mark the batch?",
+    "a": "He marked it with a red label.",
+    "keys": [
+     "red",
+     "label"
+    ]
+   },
+   {
+    "q": "When did the certificate arrive?",
+    "a": "It arrived the next afternoon.",
+    "keys": [
+     "next",
+     "afternoon",
+     "tuesday"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "call",
+  "level": 1,
+  "title": "A phone call",
+  "words": [
+   [
+    "customer complaint",
+    "vevői reklamáció"
+   ],
+   [
+    "attach",
+    "csatol"
+   ],
+   [
+    "as soon as possible",
+    "amint lehet"
+   ]
+  ],
+  "text": "Maria got a phone call from a customer in Germany. He had a customer complaint about two parts with deep scratches. Maria listened carefully and apologised. Then she asked him to attach some photos to an email as soon as possible. She also asked for the batch number. The customer sent everything within an hour, and Maria started the investigation the same day.",
+  "questions": [
+   {
+    "q": "What was the problem with the parts?",
+    "a": "The parts had deep scratches.",
+    "keys": [
+     "scratch"
+    ]
+   },
+   {
+    "q": "What did Maria ask him to attach?",
+    "a": "She asked him to attach some photos.",
+    "keys": [
+     "photo",
+     "picture"
+    ]
+   },
+   {
+    "q": "When did the investigation start?",
+    "a": "It started the same day.",
+    "keys": [
+     "same day",
+     "today",
+     "that day"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "audit",
+  "level": 2,
+  "title": "The audit",
+  "words": [
+   [
+    "audit finding",
+    "auditmegállapítás"
+   ],
+   [
+    "calibration",
+    "kalibrálás"
+   ],
+   [
+    "evidence",
+    "bizonyíték"
+   ]
+  ],
+  "text": "The auditor had been in the workshop for two hours when she stopped next to a measuring table. She picked up a caliper and asked when it had last been calibrated. The label had fallen off, so the operator was not sure. David quickly opened the gauge register and showed her the record. The calibration was still valid, and the auditor accepted the evidence. However, she wrote an audit finding about the missing label, and David promised to check all the tools by the end of the week.",
+  "questions": [
+   {
+    "q": "What tool did the auditor pick up?",
+    "a": "She picked up a caliper.",
+    "keys": [
+     "caliper",
+     "calliper"
+    ]
+   },
+   {
+    "q": "Where did David find the information?",
+    "a": "He found it in the gauge register.",
+    "keys": [
+     "register",
+     "record"
+    ]
+   },
+   {
+    "q": "What was the audit finding about?",
+    "a": "It was about the missing label.",
+    "keys": [
+     "label",
+     "missing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eightd",
+  "level": 2,
+  "title": "The 8D meeting",
+  "words": [
+   [
+    "containment action",
+    "azonnali elhárító intézkedés"
+   ],
+   [
+    "root cause",
+    "gyökérok"
+   ],
+   [
+    "effectiveness",
+    "eredményesség"
+   ]
+  ],
+  "text": "The team met on Friday morning to discuss an 8D report. A customer had found cracks in three forged parts. As a containment action, all parts in the warehouse had already been blocked and tested. Now the team had to find the root cause. They asked why several times and discovered that a furnace sensor had been showing the wrong temperature. The sensor was replaced, but Julia said the report could not be closed until they had verified the effectiveness of the action.",
+  "questions": [
+   {
+    "q": "What did the customer find?",
+    "a": "The customer found cracks in the parts.",
+    "keys": [
+     "crack"
+    ]
+   },
+   {
+    "q": "What was the root cause?",
+    "a": "A furnace sensor showed the wrong temperature.",
+    "keys": [
+     "sensor",
+     "temperature",
+     "furnace"
+    ]
+   },
+   {
+    "q": "Why could the report not be closed yet?",
+    "a": "The effectiveness had not been verified.",
+    "keys": [
+     "effective",
+     "verif",
+     "check"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fmea",
+  "level": 2,
+  "title": "Updating the FMEA",
+  "words": [
+   [
+    "failure mode",
+    "hibamód"
+   ],
+   [
+    "severity",
+    "súlyosság"
+   ],
+   [
+    "detection",
+    "észlelés"
+   ]
+  ],
+  "text": "Before starting a new product, the engineers reviewed the process FMEA. Mark suggested adding a new failure mode: the blank might be placed in the die the wrong way round. Some people thought this was unlikely, but the severity would be high because the die could be damaged. They could not easily reduce the severity, so they concentrated on prevention and detection. In the end, they added a simple pin to the die, which makes the wrong position impossible.",
+  "questions": [
+   {
+    "q": "What new failure mode did Mark suggest?",
+    "a": "The blank might be placed the wrong way round.",
+    "keys": [
+     "wrong",
+     "blank",
+     "position",
+     "round"
+    ]
+   },
+   {
+    "q": "Why would the severity be high?",
+    "a": "Because the die could be damaged.",
+    "keys": [
+     "die",
+     "damage"
+    ]
+   },
+   {
+    "q": "What did they add to the die?",
+    "a": "They added a simple pin.",
+    "keys": [
+     "pin"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "trip",
+  "level": 2,
+  "title": "A business trip",
+  "words": [
+   [
+    "boarding pass",
+    "beszállókártya"
+   ],
+   [
+    "delay",
+    "késés"
+   ],
+   [
+    "figure out",
+    "rájön, kitalál"
+   ]
+  ],
+  "text": "Sophie was flying to Sweden to visit a customer. She had just printed her boarding pass when she heard that the flight had a two-hour delay. If she waited, she would miss the last train. She tried to figure out another way to get there. Finally, she rented a car at the airport and phoned the customer to explain the situation. He told her not to worry and offered to start the meeting an hour later the next day.",
+  "questions": [
+   {
+    "q": "How long was the delay?",
+    "a": "The delay was two hours.",
+    "keys": [
+     "two",
+     "2"
+    ]
+   },
+   {
+    "q": "What would she miss if she waited?",
+    "a": "She would miss the last train.",
+    "keys": [
+     "train"
+    ]
+   },
+   {
+    "q": "What did the customer offer?",
+    "a": "He offered to start the meeting an hour later.",
+    "keys": [
+     "later",
+     "hour"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "negotiation",
+  "level": 3,
+  "title": "A difficult negotiation",
+  "words": [
+   [
+    "concession",
+    "eltérési engedély"
+   ],
+   [
+    "deviation",
+    "eltérés"
+   ],
+   [
+    "turn down",
+    "visszautasít"
+   ]
+  ],
+  "text": "When the measurements came back, it was obvious that the wall thickness of five dished ends was slightly below the drawing requirement. Rather than hiding the problem, the quality manager reported the deviation immediately and asked for a concession. The customer's engineer was reluctant at first and almost turned down the request. However, after reviewing a strength calculation, he agreed to accept the parts, provided that the supplier would improve its forming process before the next order.",
+  "questions": [
+   {
+    "q": "What was below the requirement?",
+    "a": "The wall thickness was below the requirement.",
+    "keys": [
+     "thickness",
+     "wall"
+    ]
+   },
+   {
+    "q": "What convinced the engineer?",
+    "a": "A strength calculation convinced him.",
+    "keys": [
+     "calculation",
+     "strength"
+    ]
+   },
+   {
+    "q": "On what condition did he accept the parts?",
+    "a": "On condition that the forming process would be improved.",
+    "keys": [
+     "improve",
+     "process"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "change",
+  "level": 3,
+  "title": "Resistance to change",
+  "words": [
+   [
+    "continual improvement",
+    "folyamatos fejlesztés"
+   ],
+   [
+    "point out",
+    "rámutat"
+   ],
+   [
+    "take over",
+    "átvesz"
+   ]
+  ],
+  "text": "When Laura took over the department, inspection results were still written on paper, and nobody seemed to mind. She could have simply ordered everyone to use a tablet, but she knew that this would probably cause resistance. Instead, she asked the inspectors to point out what annoyed them most about their daily work. It turned out that they were wasting hours searching for old records. Once they realised that the new system would solve this, most of them were willing to try it.",
+  "questions": [
+   {
+    "q": "How were results recorded before?",
+    "a": "They were written on paper.",
+    "keys": [
+     "paper"
+    ]
+   },
+   {
+    "q": "Why did Laura not simply give an order?",
+    "a": "Because it would probably cause resistance.",
+    "keys": [
+     "resist"
+    ]
+   },
+   {
+    "q": "What were the inspectors wasting time on?",
+    "a": "They were wasting time searching for old records.",
+    "keys": [
+     "search",
+     "record",
+     "looking"
+    ]
+   }
+  ]
+ }
+]

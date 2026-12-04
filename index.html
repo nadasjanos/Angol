@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Angol Szógyakorló</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#24262B">
 <style>
   :root {
     --bg: #F3EFE4;
@@ -507,6 +508,21 @@
     color: var(--ink-soft);
     margin-top: 18px;
   }
+  .stats { font-size: 12.5px; color: var(--ink-soft); margin-top: 8px; }
+  .file-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .io-msg { font-size: 12.5px; margin-top: 8px; color: var(--accent-green); }
+  .exit-link { display: block; margin: 14px auto 0; background: none; border: none; color: var(--ink-soft); font-size: 14px; text-decoration: underline; padding: 10px 20px; cursor: pointer; }
+  .lesson-home { margin-bottom: 16px; }
+  .lesson-start { margin-top: 14px; }
+  .lesson-card { padding: 16px; text-align: center; }
+  .lesson-main { width: 100%; min-height: 220px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  #l-icon { font-size: 72px; }
+  .lesson-hint { font-size: 16px; }
+  .lesson-text { font-size: 18px; line-height: 1.5; margin: 14px 0; }
+  .lesson-buttons { justify-content: center; }
+  .lesson-car .lesson-main { min-height: 60vh; }
+  .lesson-car .lesson-buttons .btn-small { font-size: 18px; padding: 16px 20px; }
+  .lesson-desk .app { max-width: 820px; }
 </style>
 </head>
 <body>
@@ -518,65 +534,27 @@
   <div id="app-body"></div>
 </div>
 
+<script src="lesson.js"></script>
 <script>
 (function () {
   "use strict";
 
   // ---------- SZÓBANK ----------
-  var WORD_BANK = {
-    epitoipar: { label: "Építőipar és munka", words: [
-      ["throughout", "keresztül, végig"], ["course", "tanfolyam, irányvonal"], ["finally", "végül"], ["get on well", "jól kijönni (valakivel)"], ["figures", "számadatok"], ["hand out", "kiosztani"], ["players", "szereplők"], ["rehearse", "próbálni"], ["twisted", "kicsavarodott"], ["sacrifice", "áldozat"], ["earn a lot less", "sokkal kevesebbet keresni"], ["carry on", "folytatni"], ["have a good head for heights", "jól bírja a magasságot"], ["generally", "általánosságban"], ["descend", "leereszkedik, csökken"], ["erecting", "felállítás"], ["steel", "acél"], ["frame", "keret"], ["storey", "emelet"], ["trade", "szakma"], ["girders", "tartógerendák"], ["wear and tear", "kopás, elhasználódás"], ["enormous", "óriási"], ["outlets", "üzletek"], ["weird", "furcsa"], ["get used to", "hozzászokni"], ["labour", "munkaerő"], ["bleach", "fehérítő"], ["iron", "vasaló"], ["extractor fan", "szagelszívó"], ["tumble drier", "szárítógép"], ["lawn mower", "fűnyíró"], ["ruin it", "tönkretenni"], ["sweep", "söpörni"]
-    ]},
-    nyelvtan: { label: "Nyelvtan és kifejezések", words: [
-      ["already", "már"], ["almost", "majdnem"], ["nearly", "majdnem"], ["just", "csak, éppen, most"], ["washing up", "mosogatás"], ["resigned", "lemondott"], ["resignation", "lemondás"], ["announce", "bejelenteni"], ["I would have liked to be an astronaut", "Szerettem volna űrhajós lenni"], ["They have to have good physical condition", "Jó fizikai állapotban kell lenniük"], ["such thing as", "olyan dolog, mint"], ["chase", "üldözni"], ["as it happened", "ahogy az megtörtént"], ["come across", "belebotlani, véletlenül rátalálni"], ["ad / advert / advertisement", "hirdetés"], ["to end up", "végül kikötni valahol"], ["whether", "vajon"], ["particularly", "különösen"], ["nasty", "aljas, csúnya"], ["pretty", "meglehetősen"], ["cut off", "elvágva"], ["path", "ösvény"], ["fascinating", "lenyűgöző"], ["in fact", "valójában"], ["upset", "felzaklatott"], ["discussion", "vita"], ["offered", "felajánlott"], ["recommend", "ajánl"], ["irresponsible", "felelőtlen"], ["witness", "tanú"], ["obsessed", "megszállott"], ["wood", "fa"], ["will power", "akaraterő"], ["express", "kifejez"], ["resist", "ellenállni"], ["resistance", "ellenállás"], ["assemble", "összeszerel"], ["skillful", "ügyes"], ["adapt", "alkalmazkodni"], ["attempt", "kísérlet, megkísérelni"], ["bubble", "buborék"], ["increase", "növekedni"], ["decrease", "csökkenni"], ["loss", "veszteség"], ["cancel", "lemondani"], ["unless", "hacsak nem"], ["vacation", "vakáció"], ["examples", "példák"]
-    ]},
-    sport: { label: "Sport és időjárás", words: [
-      ["wellies", "gumicsizma"], ["bucket", "vödör"], ["fishing rod", "horgászbot"], ["loose (fitting)", "bő szabású"], ["court", "pálya"], ["bait", "csali"], ["referee", "bíró"], ["slipped", "elcsúszott"], ["football pitch", "futballpálya"], ["combat sport", "küzdősport"], ["pass", "passz"], ["behaviour", "viselkedés"], ["discipline", "fegyelem"], ["team spirit", "csapatszellem"], ["cockroach", "csótány"], ["intellectually", "szellemileg"], ["moving", "megható"], ["scuba diving", "búvárkodás"], ["scorching", "perzselő"], ["harmless", "ártalmatlan"], ["javelin", "gerelyhajítás"], ["shot put", "súlylökés"], ["long jump", "távolugrás"], ["high jump", "magasugrás"], ["pole jump", "rúdugrás"], ["breeze", "szellő"], ["thunder", "mennydörgés"], ["lightning", "villámlás"], ["showers", "zápor"], ["drought", "aszály"], ["drizzle", "szitáló eső"], ["hail", "jégeső"], ["sacks", "zsákok"], ["sweep", "söpör"], ["wedge", "ék"], ["stony", "köves"], ["landscape", "táj"], ["climate", "éghajlat"], ["mountain range", "hegylánc"], ["coast", "part"], ["income", "jövedelem"], ["industria", "ipar"], ["agriculture", "mezőgazdaság"], ["excellently", "kiválóan"], ["rain", "eső"], ["snow", "hó"], ["chilly", "hűvös"], ["spring", "tavasz"], ["foggy", "ködös"], ["storm", "vihar"], ["sunshine / shining", "napsütés"], ["windy", "szeles"], ["icy", "jeges"], ["cloudy", "felhős"], ["landing card", "(légi) beutazási kártya"]
-    ]},
-    egeszsegugy: { label: "Egészségügy", words: [
-      ["helpless", "tehetetlen"], ["masseur", "masszőr"], ["thread", "fonál, cérna"], ["chew", "rágni"], ["clove", "szegfűszeg"], ["wisdom tooth", "bölcsességfog"], ["cavity", "lyuk a fogon"], ["tartar", "fogkő"], ["jaw", "állkapocs"], ["common", "gyakori"], ["disease", "betegség"], ["spine", "gerinc"], ["heart attack", "szívroham"], ["nervous breakdown", "idegösszeomlás"], ["suffer from", "szenved valamitől"], ["swollen glands", "duzzadt mirigyek"], ["tonsillitis", "mandulagyulladás"], ["bronchitis", "hörghurut"], ["chicken pox", "bárányhimlő"], ["scarlet fever", "skarlát"], ["mumps", "mumpsz"], ["measles", "kanyaró"], ["self-service", "önkiszolgáló"], ["promise", "megígér"], ["market", "piac"], ["organic", "bio"], ["sip", "korty"], ["prescribe", "felírni"], ["prescription", "recept"], ["sickness benefit", "táppénz"], ["concussion", "agyrázkódás"], ["ligament", "ínszalag"], ["plaster", "gipsz"], ["tonsil", "mandula"], ["collapse", "összeesni"], ["inflammation", "gyulladás"], ["ribs", "bordák"], ["scar", "heg"], ["symptom", "tünet"], ["deviated septum", "orrsövényferdülés"], ["anticoagulant", "véralvadásgátló"]
-    ]},
-    etel: { label: "Étel és konyha", words: [
-      ["fizzy", "szénsavas"], ["flour", "liszt"], ["breadcrumbs", "zsemlemorzsa"], ["roast", "piríts"], ["put aside", "félretenni"], ["celery", "zeller"], ["carrot", "répa"], ["lentil", "lencse"], ["asparagus", "spárga"], ["curse", "átok"], ["course", "fogás"], ["beef brisket", "marhaszegy"], ["sorrel", "sóska"], ["portion", "adag"], ["lay the table", "megteríteni"], ["tablecloth", "terítő"], ["dinner plate", "laposstányér"], ["soup plate", "leveses tál"], ["napkin", "szalvéta"], ["main course", "főfogás"], ["pork", "disznóhús"], ["beef", "marhahús"], ["vegetable sauce", "főzelék"], ["garnish", "köret, díszítés"], ["mashed", "püré"], ["pasta", "tészta"], ["poppy seed", "mákos tészta"], ["cottage cheese", "túró"], ["sponge cake", "piskóta"], ["chestnut", "gesztenye"], ["plum", "szilva"], ["tripe", "pacal"], ["jelly", "kocsonya"], ["stuffed cabbage", "töltött káposzta"]
-    ]},
-    utazas: { label: "Utazás és repülőtér", words: [
-      ["boarding pass", "beszálló kártya"], ["hand luggage", "kézipoggyász"], ["cabin bag", "kabin táska"], ["departure lounge", "induló váró"], ["duty free", "vámmentes áru"], ["board the plane", "fedélzetre szállni"], ["foreigners", "külföldiek"], ["pension", "panzió"], ["single room", "egyágyas szoba"], ["double room", "kétágyas szoba"], ["suite", "lakosztály"], ["sacrifice", "feláldozni"], ["get into", "beszáll"], ["departure board", "indulási tábla"], ["platform", "vágány"], ["conductor", "kalauz"], ["fly – flew – flown", "repül – repült – repült"], ["swallow", "fecske"], ["swimming trunks", "úszónadrág"], ["costume", "fürdőruha"], ["scarf", "sál"], ["straw hats", "szalmakalapok"], ["gloves", "kesztyű"], ["boots", "csizma"], ["mittens", "egyujjas kesztyű"], ["socks", "zokni"], ["car windscreen", "szélvédő"], ["tights", "harisnyanadrág"], ["vest", "trikó"]
-    ]},
-    csalad: { label: "Család és kapcsolatok", words: [
-      ["fierce", "heves"], ["expressly", "kifejezetten"], ["reunited", "egyesített"], ["pay rise", "fizetésemelés"], ["praise", "dicséret"], ["accept", "elfogad"], ["voice", "hang"], ["approach", "megközelítés"], ["department", "osztály"], ["respect", "tisztelet"], ["extinguish", "eloltani"], ["shell", "héj"], ["fiancé / fiancée", "vőlegény / menyasszony"], ["bride", "menyasszony"], ["bridegroom", "vőlegény"], ["bridal", "esküvői"], ["topic", "téma"], ["allow to", "megengedni"], ["gadget", "eszköz"], ["spoil", "elkényeztet"], ["exaggeration", "túlzás"], ["liberalism", "liberalizmus"], ["was born", "született"], ["enthusiastic", "lelkes"], ["weighed", "mért (súly)"], ["birth", "születés"], ["marriage", "házasság"], ["registry office", "anyakönyvi hivatal"], ["engagement ring", "eljegyzési gyűrű"], ["widower / widowed", "özvegy(férfi) / özvegy"], ["funeral", "temetés"], ["death", "halál"], ["divorced", "elvált"], ["miss", "hiányzik"], ["unexpected", "váratlan"], ["split up", "szakít"], ["cope with", "megbirkózik valamivel"], ["family", "család"], ["would you do me a favor", "megtennéd nekem ezt a szívességet"], ["recommend", "ajánlani"], ["stir", "kavarni"], ["refer to", "utalni valamire"]
-    ]},
-    iskola: { label: "Iskola és tanulás", words: [
-      ["crossroads", "keresztút"], ["involved", "bevonva"], ["possible option", "lehetséges opció"], ["enroll", "beiratkozik"], ["competition", "verseny"], ["long term project", "hosszú távú projekt"], ["strict", "szigorú"], ["expelled", "kicsapott"], ["addict", "rabja valaminek"], ["imprisoned", "bebörtönzött"], ["afterwards", "ezután"], ["paralysed", "lebénult"], ["boarding school", "bentlakásos iskola"], ["great-grandson", "dédunoka"], ["loyal", "hűséges"], ["upbringing", "nevelés"], ["modest", "szerény"], ["qualification", "képesítés"], ["plenty of experience", "sok tapasztalat"], ["forecast", "előrejelzés"], ["greengrocers", "zöldségesek"], ["we had better", "jobb, ha…"]
-    ]},
-    bunugy: { label: "Bűnügy", words: [
-      ["bank robbery", "bankrablás"], ["victim", "áldozat"], ["bend", "kanyar"], ["gets scared", "megijed"], ["manage", "sikerül"], ["conspiracy theories", "összeesküvés-elméletek"], ["satellite", "műhold"], ["biased", "elfogult"], ["shipwrecked", "hajótörött"], ["member of a council", "tanácstag"], ["intention", "szándék"], ["intentional", "szándékos"], ["intentionally", "szándékosan"], ["take advantage of him", "kihasználni őt"], ["careless", "figyelmetlen"]
-    ]},
-    otthon: { label: "Otthon és háztartás", words: [
-      ["green belt", "zöldövezet"], ["pastry shop", "süteményes bolt"], ["balcony", "erkély"], ["cellar", "pince"], ["terrace", "terasz"], ["fine art", "képzőművészet"], ["spa", "wellness"], ["funicular", "siklóvasút"], ["pedestrian street", "sétálóutca"], ["oven", "sütő"], ["sink", "mosogató"], ["relatives", "rokonok"], ["attitude", "hozzáállás"], ["public transport", "tömegközlekedés"], ["excursions", "kirándulások"], ["comb", "fésű"], ["leisure", "szabadidő"], ["reliable", "megbízható"], ["delay", "késés"], ["give it up", "feladni"], ["it worries", "aggaszt"], ["collect", "begyűjteni"], ["dishwasher", "mosogatógép"], ["unpack", "kicsomagolni"], ["mobile", "mobil"], ["internet", "internet"], ["email", "email"], ["computer", "számítógép"], ["television", "televízió"], ["rocket", "rakéta"], ["space exploration", "űrkutatás"], ["out of date", "elavult"], ["habit", "szokás"], ["absorb", "elnyelni"], ["passion", "szenvedély"], ["hectic", "hektikus"], ["advert / advertisement", "hirdetés / reklám"]
-    ]},
-    tarsadalom: { label: "Társadalom és politika", words: [
-      ["allegedly", "állítólag"], ["victim", "áldozat"], ["jury", "esküdtszék"], ["petty", "jelentéktelen"], ["judge", "bíró"], ["assume", "feltételezni"], ["belong to", "tartozni valahová"], ["responsible", "felelős"], ["browsed", "böngészett"], ["label", "címke"], ["devastated", "letarolt, lerombolt"], ["admitted", "beismerte"], ["defeated", "legyőzött"], ["accomplice", "bűntárs"], ["accompany", "elkísérni"], ["homegrown", "hazai, saját termesztésű"], ["annual", "éves"], ["attending", "jelenlévő"], ["instinct", "ösztön"], ["rely on", "hagyatkozni valakire"], ["sparks", "szikrák"], ["splinter", "szilánk"], ["trout", "pisztráng"], ["conscious", "eszméleténél lévő"], ["ordeal", "megpróbáltatás"], ["electrocuted", "áramütést kapott"], ["particular", "különleges"], ["benefit", "előny"], ["distract", "elterelni (a figyelmet)"], ["participate", "részt venni"], ["privilege", "kiváltság"], ["worthwhile", "érdemes"], ["useless", "haszontalan"], ["exclude", "kizárni"], ["capital", "tőke / főváros"], ["identify", "azonosítani"], ["effect", "hatás"], ["for example", "például"], ["excuse", "kifogás"], ["corporal punishment", "testi fenyítés"], ["foster parents", "nevelőszülők"], ["purpose", "cél"], ["toll", "útdíj"], ["ingredients", "összetevők"], ["responsibility", "felelősség"], ["suburb", "külváros"], ["numerous", "számos"], ["occasion", "alkalom"], ["counsellor", "tanácsadó"], ["occasionally", "alkalmanként"], ["get back", "visszakapni"], ["delivered", "kézbesített"], ["lawyer", "ügyvéd"], ["reduced", "csökkentett"]
-    ]},
-    technologia: { label: "Technológia és természet", words: [
-      ["mercury", "higany"], ["consist of", "áll valamiből"], ["coldest", "leghidegebb"], ["observable", "megfigyelhető"], ["directions", "irányok"], ["planets", "bolygók"], ["precious", "értékes"], ["explanation", "magyarázat"], ["gradual warming", "fokozatos melegedés"], ["connected to", "kapcsolódik"], ["depend on", "függ valamitől"], ["interested in art", "érdeklődik a művészet iránt"], ["addition (in addition)", "hozzáadás (ráadásul)"], ["suitable", "megfelelő"], ["confident", "magabiztos"], ["exist", "létezik"], ["evaporate", "elpárolog"], ["covered", "fedett"], ["shaft", "tengely"], ["rotate", "forog"], ["permanently", "folyamatosan"], ["involve", "bevonni"], ["unfit", "alkalmatlan"], ["collapse", "összeomlik"], ["suburban train", "elővárosi vonat"], ["trolley", "kiskocsi"], ["vehicle", "jármű"], ["fine (bírság)", "bírság"], ["escalator", "mozgólépcső"], ["environment", "környezet"]
-    ]},
-    fogalmazas: { label: "Irányított fogalmazás – esszék", words: [
-      ["a purpose", "cél"], ["a recipe for paella", "recept a paellához"], ["a problem with central heating", "probléma a központi fűtéssel"], ["very famous for the skyscraper", "híres a felhőkarcolóról"], ["afraid of spiders", "fél a pókoktól"], ["dare", "mer"], ["different from my sister", "különbözik a nővéremtől"], ["grateful", "hálás"], ["would you mind", "zavarná-e"], ["unaware", "nem tudatában van"], ["foundation", "alapítvány"], ["compassion", "együttérzés"], ["possibility", "lehetőség"], ["pros/cons", "előnyök/hátrányok"], ["guide dog", "vakvezető kutya"], ["obsessed", "megszállott"], ["wood", "fa"]
-    ]}
-  };
-  var CAT_ORDER = ["epitoipar", "nyelvtan", "sport", "egeszsegugy", "etel", "utazas", "csalad", "iskola", "bunugy", "otthon", "tarsadalom", "technologia", "fogalmazas", "sajat"];
+  var WORD_BANK = {}; // a data/words.json fájlból töltődik
+  var CAT_ORDER = ["minosegugy", "gepeszet", "hetkoznapi", "epitoipar", "nyelvtan", "sport", "egeszsegugy", "etel", "utazas", "csalad", "iskola", "bunugy", "otthon", "tarsadalom", "technologia", "fogalmazas", "sajat"];
 
   // ---------- ÁLLAPOT ----------
   var state = {
     screen: "home",
     direction: "mixed",
-    selectedCats: { epitoipar: true, nyelvtan: false, sport: false, egeszsegugy: false, etel: false, utazas: false, csalad: false, iskola: false, bunugy: false, otthon: false, tarsadalom: false, technologia: false, fogalmazas: false, sajat: false },
+    selectedCats: { minosegugy: true, gepeszet: false, hetkoznapi: false, epitoipar: false, nyelvtan: false, sport: false, egeszsegugy: false, etel: false, utazas: false, csalad: false, iskola: false, bunugy: false, otthon: false, tarsadalom: false, technologia: false, fogalmazas: false, sajat: false },
     questionCount: 10,
     quiz: null,
     listen: null,
     handsFree: false,
     handsFreeMode: "listen",
-    micBlocked: false
+    micBlocked: false,
+    smart: true
   };
 
   // ---------- HANG (TTS + felismerés) ----------
@@ -610,48 +588,77 @@
   var HU_NUM = ["Egy", "Kettő", "Három", "Négy"];
   var EN_NUM = ["One", "Two", "Three", "Four"];
   var HU_NUM_WORDS = [
-    ["egy", "egyes", "1", "első"],
-    ["kettő", "ketto", "kettes", "2", "második"],
-    ["három", "harom", "hármas", "harmas", "3", "harmadik"],
-    ["négy", "negy", "négyes", "negyes", "4", "negyedik"]
+    ["egy", "egyes", "1", "elso"],
+    ["ketto", "ket", "kettes", "2", "masodik"],
+    ["harom", "harmas", "3", "harmadik"],
+    ["negy", "negyes", "4", "negyedik"]
   ];
   var EN_NUM_WORDS = [
-    ["one", "1", "first", "a"],
-    ["two", "2", "second", "b", "too", "to"],
-    ["three", "3", "third", "c", "tree"],
-    ["four", "4", "fourth", "d", "for"]
+    ["one", "1", "first"],
+    ["two", "2", "second", "too", "to"],
+    ["three", "3", "third", "tree"],
+    ["four", "4", "fourth", "for"]
   ];
+  var FILLERS = ["a", "az", "the", "number", "answer", "valasz", "szam", "szamu"];
+  var COMMANDS = {
+    repeat: ["ismet", "ismetles", "ujra", "meg egyszer", "repeat", "again"],
+    skip: ["tovabb", "nem tudom", "kovetkezo", "skip", "next", "i dont know"],
+    stop: ["allj", "kilepes", "vege", "stop", "exit"]
+  };
 
   function normalizeText(s) {
     return String(s || "")
       .toLowerCase()
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9\s]/g, "")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
       .trim();
   }
 
-  // megpróbálja a kimondott szöveget egy 4 elemű opciólistához illeszteni
-  function matchSpokenToOption(transcript, options, lang) {
+  function levenshtein(a, b) {
+    var prev = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var cur = [i];
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  // egy opció elfogadható alakjai: teljes szöveg, zárójel nélkül, vesszővel/perjellel elválasztott részek
+  function variants(opt) {
+    var bare = String(opt).replace(/\([^)]*\)/g, " ");
+    return [opt, bare].concat(bare.split(/[,\/]/)).map(normalizeText).filter(Boolean);
+  }
+
+  // visszaad: opció index, parancs neve, vagy -1 (nem egyértelmű / zaj)
+  function interpretSpeech(transcript, options, lang) {
     var t = normalizeText(transcript);
     if (!t) return -1;
-    // 1) közvetlen egyezés az opció szövegével (részleges is elfogadható)
-    var best = -1, bestLen = 0;
-    for (var i = 0; i < options.length; i++) {
-      var opt = normalizeText(options[i]);
-      if (!opt) continue;
-      if (t === opt || t.indexOf(opt) !== -1 || opt.indexOf(t) !== -1) {
-        if (opt.length > bestLen) { best = i; bestLen = opt.length; }
-      }
+    var vs = options.map(variants), i;
+    var exact = [];
+    for (i = 0; i < vs.length; i++) if (vs[i].indexOf(t) !== -1) exact.push(i);
+    if (exact.length === 1) return exact[0];
+    for (var c in COMMANDS) if (COMMANDS[c].indexOf(t) !== -1) return c;
+    var core = t.split(" ").filter(function (w) { return FILLERS.indexOf(w) === -1; }).join(" ");
+    var nums = lang.indexOf("hu") === 0 ? HU_NUM_WORDS : EN_NUM_WORDS;
+    for (i = 0; i < nums.length; i++) if (nums[i].indexOf(core) !== -1) return i;
+    var best = -1, bestScore = 0, second = 0;
+    for (i = 0; i < vs.length; i++) {
+      var score = 0;
+      vs[i].forEach(function (v) {
+        var sc = 0;
+        if (v.length >= 3 && (" " + t + " ").indexOf(" " + v + " ") !== -1) sc = 0.9 + Math.min(v.length, 90) / 1000;
+        else if (v.length >= 4) sc = 1 - levenshtein(t, v) / Math.max(t.length, v.length);
+        if (sc > score) score = sc;
+      });
+      if (score > bestScore) { second = bestScore; bestScore = score; best = i; }
+      else if (score > second) second = score;
     }
-    if (best !== -1) return best;
-    // 2) sorszám / szám alapú egyezés
-    var numWords = lang.indexOf("hu") === 0 ? HU_NUM_WORDS : EN_NUM_WORDS;
-    for (var j = 0; j < numWords.length; j++) {
-      for (var k = 0; k < numWords[j].length; k++) {
-        if (t === numWords[j][k] || t.indexOf(numWords[j][k]) !== -1) return j;
-      }
-    }
-    return -1;
+    return (bestScore >= 0.72 && bestScore - second > 0.005) ? best : -1;
   }
 
   var custom = loadCustom();
@@ -666,17 +673,158 @@
     try { localStorage.setItem("szogyakorlo-custom-words", JSON.stringify(custom)); } catch (e) {}
   }
 
+  function load(key, fallback) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+  function store(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  var progress = load("szogyakorlo-progress", {});
+  var BOX_DAYS = [0, 0, 1, 3, 7, 16];
+
+  function wordKey(en, hu) { return en + "|" + hu; }
+  function today() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+  function recordAnswer(en, hu, ok) {
+    var k = wordKey(en, hu);
+    var p = progress[k] || { box: 1, ok: 0, bad: 0, due: 0 };
+    if (ok) { p.box = Math.min(p.box + 1, 5); p.ok++; } else { p.box = 1; p.bad++; }
+    p.due = today() + BOX_DAYS[p.box];
+    progress[k] = p;
+    store("szogyakorlo-progress", progress);
+  }
+  // sorrend: esedékes (gyenge elöl) -> új -> még nem esedékes; új szavaknak mindig jut hely
+  function chooseWords(pool, n) {
+    if (!state.smart) return shuffle(pool).slice(0, n);
+    var due = [], fresh = [], later = [], t = today();
+    shuffle(pool).forEach(function (w) {
+      var p = progress[wordKey(w.en, w.hu)];
+      if (!p) fresh.push(w); else if (p.due <= t) due.push(w); else later.push(w);
+    });
+    function byBox(a, b) { return progress[wordKey(a.en, a.hu)].box - progress[wordKey(b.en, b.hu)].box; }
+    due.sort(byBox); later.sort(byBox);
+    var reserved = Math.min(fresh.length, Math.ceil(n * 0.3));
+    var first = due.slice(0, n - reserved);
+    var ordered = first.concat(fresh, due.slice(first.length), later);
+    return shuffle(ordered.slice(0, n));
+  }
+
   function allCategoryData() {
     var data = {};
     CAT_ORDER.forEach(function (key) {
-      if (key === "sajat") {
-        data.sajat = { label: "Saját szavak", words: custom.map(function (c) { return [c.en, c.hu]; }) };
-      } else {
-        data[key] = WORD_BANK[key];
+      if (key !== "sajat") data[key] = WORD_BANK[key];
+    });
+    data.sajat = { label: "Saját szavak", words: [] };
+    custom.forEach(function (c) {
+      var key = "sajat";
+      if (c.cat && c.cat !== "Saját szavak") {
+        var found = CAT_ORDER.filter(function (k) { return WORD_BANK[k] && WORD_BANK[k].label === c.cat; })[0];
+        key = found || "x_" + normalizeText(c.cat).replace(/ /g, "_");
+        if (!data[key]) data[key] = { label: c.cat, words: [] };
+        else if (found && data[key] === WORD_BANK[key]) data[key] = { label: c.cat, words: WORD_BANK[key].words.slice() };
       }
+      data[key].words.push([c.en, c.hu]);
     });
     return data;
   }
+  function catKeys(data) {
+    return CAT_ORDER.concat(Object.keys(data).filter(function (k) { return CAT_ORDER.indexOf(k) === -1; }));
+  }
+
+  // ---------- EXCEL / CSV ----------
+  function csvCell(v) {
+    v = String(v);
+    if (/^[=+\-@]/.test(v)) v = "'" + v;
+    return /[";\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  function buildCsv() {
+    var data = allCategoryData();
+    var rows = [["Téma", "Angol", "Magyar", "Doboz", "Helyes", "Hibás", "Esedékes"]];
+    catKeys(data).forEach(function (k) {
+      data[k].words.forEach(function (w) {
+        var p = progress[wordKey(w[0], w[1])];
+        rows.push([data[k].label, w[0], w[1], p ? p.box : "", p ? p.ok : "", p ? p.bad : "", p ? p.due : ""]);
+      });
+    });
+    return "﻿" + rows.map(function (r) { return r.map(csvCell).join(";"); }).join("\r\n");
+  }
+  function parseTable(text) {
+    text = text.replace(/^﻿/, "");
+    var head = text.split(/\r?\n/)[0];
+    var sep = head.indexOf("\t") !== -1 ? "\t" : (head.indexOf(";") !== -1 ? ";" : ",");
+    var rows = [], row = [], cell = "", quoted = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (quoted) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
+        else cell += ch;
+      } else if (ch === '"' && cell === "") quoted = true;
+      else if (ch === sep) { row.push(cell); cell = ""; }
+      else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else if (ch !== "\r") cell += ch;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function importRows(rows) {
+    if (!rows.length) return "A fájl üres.";
+    var head = rows[0].map(normalizeText);
+    var ci = head.indexOf("tema"), ei = head.indexOf("angol"), hi = head.indexOf("magyar");
+    var bi = head.indexOf("doboz"), oi = head.indexOf("helyes"), xi = head.indexOf("hibas"), di = head.indexOf("esedekes");
+    var start = 1;
+    if (ei === -1 || hi === -1) { ci = -1; ei = 0; hi = 1; bi = -1; start = 0; }
+    var known = {}, data = allCategoryData();
+    catKeys(data).forEach(function (k) { data[k].words.forEach(function (w) { known[wordKey(w[0], w[1])] = true; }); });
+    var added = 0, restored = 0;
+    rows.slice(start).forEach(function (r) {
+      var en = (r[ei] || "").trim().replace(/^'(?=[=+\-@])/, ""), hu = (r[hi] || "").trim().replace(/^'(?=[=+\-@])/, "");
+      if (!en || !hu) return;
+      var k = wordKey(en, hu);
+      if (!known[k]) { custom.push({ en: en, hu: hu, cat: ci > -1 ? (r[ci] || "").trim() : "" }); known[k] = true; added++; }
+      var box = bi > -1 ? parseInt(r[bi], 10) : NaN;
+      if (box >= 1 && box <= 5 && !progress[k]) {
+        progress[k] = { box: box, ok: parseInt(r[oi], 10) || 0, bad: parseInt(r[xi], 10) || 0, due: parseInt(r[di], 10) || 0 };
+        restored++;
+      }
+    });
+    saveCustom();
+    store("szogyakorlo-progress", progress);
+    return added + " új szó betöltve" + (restored ? ", " + restored + " haladási adat visszaállítva" : "") + ".";
+  }
+  function decodeFile(buf) {
+    try { return new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+    catch (e) { return new TextDecoder("windows-1250").decode(buf); }
+  }
+  function downloadCsv() {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([buildCsv()], { type: "text/csv;charset=utf-8" }));
+    a.download = "angol_szavak.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  }
+
+  // ---------- BEÁLLÍTÁSOK + ÉBREN TARTÁS ----------
+  var saved = load("szogyakorlo-settings", null);
+  if (saved) {
+    ["direction", "questionCount", "handsFree", "handsFreeMode", "smart"].forEach(function (k) { if (saved[k] !== undefined) state[k] = saved[k]; });
+    if (saved.selectedCats) state.selectedCats = saved.selectedCats;
+    if (!canRecognize) state.handsFreeMode = "listen";
+  }
+  function saveSettings() {
+    store("szogyakorlo-settings", { direction: state.direction, questionCount: state.questionCount, handsFree: state.handsFree, handsFreeMode: state.handsFreeMode, smart: state.smart, selectedCats: state.selectedCats });
+  }
+  var wakeLock = null;
+  function keepAwake(on) {
+    if (on && navigator.wakeLock) {
+      navigator.wakeLock.request("screen").then(function (l) {
+        if (state.screen === "home" || state.screen === "result") l.release(); else wakeLock = l;
+      }).catch(function () {});
+    } else if (!on && wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && (state.screen === "quiz" || state.screen === "listen")) keepAwake(true);
+  });
+  var ioMessage = "";
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -703,7 +851,7 @@
       '<label class="' + voiceCls + '">' +
         '<input type="radio" name="hfmode" value="voice" ' + (state.handsFreeMode === "voice" ? "checked" : "") + (voiceDisabled ? " disabled" : "") + '>' +
         '<div><div class="t">Hangvezérelt kvíz</div>' +
-          '<div class="d">felolvassa a szót és a válaszokat, te pedig kimondod a helyeset (a szót magát vagy a sorszámát)</div>' +
+          '<div class="d">mondd a sorszámot (ez a legbiztosabb) vagy a szót; parancsok: „ismét”, „tovább”, „állj” (angol válasznál: repeat, next, stop)</div>' +
         '</div>' +
       '</label>' +
       '<label class="' + listenCls + '">' +
@@ -713,16 +861,22 @@
         '</div>' +
       '</label>' +
       '</div>' +
-      (voiceDisabled ? '<div class="hf-note">A hangvezérelt kvízhez a böngésződ nem támogatja a hangfelismerést (ez pl. Chrome/Edge alatt működik legjobban) — így csak a hallgatós mód érhető el.</div>' : '<div class="hf-note">A hangvezérelt kvízhez a mikrofon engedélyezése szükséges. Ha nem szeretnéd megadni, válaszd a hallgatós módot.</div>');
+      (voiceDisabled ? '<div class="hf-note">A hangvezérelt kvízhez a böngésződ nem támogatja a hangfelismerést (ez pl. Chrome/Edge alatt működik legjobban) — így csak a hallgatós mód érhető el.</div>' : '<div class="hf-note">A hangvezérelt kvízhez mikrofon és internet kell; a hangot a böngésző szolgáltatója (Androidon jellemzően a Google) dolgozhatja fel. A hallgatós mód nem használ mikrofont.</div>');
   }
 
   // ---------- HOME ----------
   function renderHome() {
+    keepAwake(false);
+    saveSettings();
     var data = allCategoryData();
+    var keys = catKeys(data);
     var totalSelected = 0;
-    CAT_ORDER.forEach(function (k) { if (state.selectedCats[k]) totalSelected += data[k].words.length; });
+    keys.forEach(function (k) { if (state.selectedCats[k]) totalSelected += data[k].words.length; });
 
-    var catRows = CAT_ORDER.map(function (k) {
+    var learned = 0, seen = 0;
+    Object.keys(progress).forEach(function (k) { seen++; if (progress[k].box >= 4) learned++; });
+
+    var catRows = keys.map(function (k) {
       var cat = data[k];
       var checked = state.selectedCats[k] ? "checked" : "";
       var disabled = cat.words.length === 0 ? "disabled" : "";
@@ -757,6 +911,7 @@
       : "Kezdés";
 
     root.innerHTML =
+      window.Lesson.homeHtml() +
       '<div class="card">' +
         '<div class="section">' +
           '<h2>Irány</h2>' +
@@ -773,6 +928,14 @@
           '<div class="count-row">' + countBtns + '</div>' +
         '</div>' +
         '<div class="section">' +
+          '<h2>Okos ismétlés</h2>' +
+          '<div class="hf-toggle-row">' +
+            '<div><div class="lbl">Gyenge szavak gyakrabban</div><div class="sub">Leitner-dobozok: hiba után hamar visszajön</div></div>' +
+            '<button class="switch ' + (state.smart ? "on" : "") + '" id="smart-switch" aria-label="Okos ismétlés"></button>' +
+          '</div>' +
+          '<div class="stats">Gyakorolt szavak: ' + seen + ' · jól rögzült: ' + learned + '</div>' +
+        '</div>' +
+        '<div class="section">' +
           '<h2>Kéz nélküli mód</h2>' +
           (canSpeak
             ? '<div class="hf-toggle-row">' +
@@ -783,8 +946,8 @@
             : '<div class="hf-note">Ez a böngésző nem támogatja a felolvasást, így a kéz nélküli mód itt nem elérhető.</div>') +
         '</div>' +
         '<div class="section">' +
-          '<details class="custom">' +
-            '<summary><span class="arrow">▸</span> Saját szavak hozzáadása</summary>' +
+          '<details class="custom"' + (ioMessage ? ' open' : '') + '>' +
+            '<summary><span class="arrow">▸</span> Saját szavak és Excel</summary>' +
             '<div class="custom-body">' +
               '<p>Egy szópár soronként, ilyen formában: <em>angol szó – magyar szó</em></p>' +
               '<textarea id="custom-input" placeholder="forklift – targonca&#10;gasket – tömítés"></textarea>' +
@@ -792,6 +955,12 @@
                 '<button class="btn-small primary" id="add-custom-btn">Hozzáadás</button>' +
                 (custom.length ? '<button class="btn-small" id="clear-custom-btn">Saját szavak törlése</button>' : '') +
               '</div>' +
+              '<div class="file-row">' +
+                '<button class="btn-small" id="export-btn">Mentés Excelbe (CSV)</button>' +
+                '<button class="btn-small" id="import-btn">Betöltés CSV-ből</button>' +
+                '<input type="file" id="import-file" accept=".csv,.txt,text/csv,text/comma-separated-values" hidden>' +
+              '</div>' +
+              (ioMessage ? '<div class="io-msg">' + esc(ioMessage) + '</div>' : '') +
               customChips +
             '</div>' +
           '</details>' +
@@ -801,8 +970,9 @@
           '<button class="start-btn" id="start-btn" ' + startDisabled + '>' + esc(startLabel) + '</button>' +
         '</div>' +
       '</div>' +
-      '<div class="footnote">A haladás és a saját szavak a böngésződben tárolódnak.</div>';
+      '<div class="footnote">A haladás és a saját szavak ezen a telefonon, a böngészőben tárolódnak.</div>';
 
+    window.Lesson.bindHome();
     // esemény: irány váltás
     root.querySelectorAll("[data-dir]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -832,12 +1002,8 @@
       var lines = ta.value.split("\n");
       var added = 0;
       lines.forEach(function (line) {
-        var parts = line.split(/[-–;=]/);
-        if (parts.length >= 2) {
-          var en = parts[0].trim();
-          var hu = parts.slice(1).join(" ").trim();
-          if (en && hu) { custom.push({ en: en, hu: hu }); added++; }
-        }
+        var m = line.match(/^(.+?)(?:\t|;|=|\s[-–]\s|–)(.+)$/);
+        if (m && m[1].trim() && m[2].trim()) { custom.push({ en: m[1].trim(), hu: m[2].trim() }); added++; }
       });
       if (added > 0) {
         saveCustom();
@@ -848,6 +1014,7 @@
     });
     var clearBtn = document.getElementById("clear-custom-btn");
     if (clearBtn) clearBtn.addEventListener("click", function () {
+      if (!confirm("Biztosan törlöd az összes saját és betöltött szót?")) return;
       custom = [];
       saveCustom();
       state.selectedCats.sajat = false;
@@ -855,6 +1022,22 @@
     });
     var startBtn = document.getElementById("start-btn");
     if (startBtn) startBtn.addEventListener("click", startQuiz);
+
+    document.getElementById("smart-switch").addEventListener("click", function () {
+      state.smart = !state.smart;
+      renderHome();
+    });
+    document.getElementById("export-btn").addEventListener("click", downloadCsv);
+    var fileInput = document.getElementById("import-file");
+    document.getElementById("import-btn").addEventListener("click", function () { fileInput.click(); });
+    fileInput.addEventListener("change", function () {
+      var f = fileInput.files[0];
+      if (!f) return;
+      f.arrayBuffer().then(function (buf) {
+        ioMessage = importRows(parseTable(decodeFile(buf)));
+        renderHome();
+      }).catch(function () { ioMessage = "Nem sikerült beolvasni a fájlt."; renderHome(); });
+    });
 
     // esemény: kéz nélküli mód kapcsoló
     var hfSwitch = document.getElementById("hf-switch");
@@ -873,7 +1056,7 @@
   function buildPool() {
     var data = allCategoryData();
     var pool = [];
-    CAT_ORDER.forEach(function (k) {
+    catKeys(data).forEach(function (k) {
       if (state.selectedCats[k]) {
         data[k].words.forEach(function (w) { pool.push({ en: w[0], hu: w[1] }); });
       }
@@ -885,32 +1068,31 @@
     cancelSpeech();
     stopRecognition();
     state.micBlocked = false;
+    saveSettings();
     if (state.handsFree && state.handsFreeMode === "listen") { startListenMode(); return; }
 
     var pool = buildPool();
     if (pool.length < 4) return;
 
     var n = state.questionCount === "all" ? pool.length : Math.min(state.questionCount, pool.length);
-    var chosen = shuffle(pool).slice(0, n);
+    var chosen = chooseWords(pool, n);
 
     var questions = chosen.map(function (w) {
       var dir = state.direction === "mixed" ? (Math.random() < 0.5 ? "en-hu" : "hu-en") : state.direction;
       var promptText = dir === "en-hu" ? w.en : w.hu;
       var correctText = dir === "en-hu" ? w.hu : w.en;
 
-      var distractPool = pool.filter(function (p) {
+      var seenText = {};
+      seenText[correctText] = true;
+      var distractors = [];
+      var allWords = [];
+      Object.keys(WORD_BANK).forEach(function (k) { WORD_BANK[k].words.forEach(function (x) { allWords.push({ en: x[0], hu: x[1] }); }); });
+      // először a kiválasztott témákból, ha kevés, a teljes szóbankból
+      shuffle(pool).concat(shuffle(allWords)).forEach(function (p) {
         var t = dir === "en-hu" ? p.hu : p.en;
-        return t !== correctText;
+        var same = dir === "en-hu" ? p.en === w.en : p.hu === w.hu;
+        if (distractors.length < 3 && !same && !seenText[t]) { seenText[t] = true; distractors.push(t); }
       });
-      var distractors = shuffle(distractPool).slice(0, 3).map(function (p) {
-        return dir === "en-hu" ? p.hu : p.en;
-      });
-      // ha nincs elég disztraktor, egészítsük ki bármelyik szóval
-      while (distractors.length < 3 && distractors.length < pool.length - 1) {
-        var extra = pool[Math.floor(Math.random() * pool.length)];
-        var t2 = dir === "en-hu" ? extra.hu : extra.en;
-        if (t2 !== correctText && distractors.indexOf(t2) === -1) distractors.push(t2);
-      }
 
       var options = shuffle([correctText].concat(distractors));
 
@@ -919,6 +1101,7 @@
 
     state.quiz = { questions: questions, index: 0, score: 0, mistakes: [], answered: false };
     state.screen = "quiz";
+    keepAwake(true);
     renderQuiz();
   }
 
@@ -927,7 +1110,7 @@
     var pool = buildPool();
     if (pool.length < 1) return;
     var n = state.questionCount === "all" ? pool.length : Math.min(state.questionCount, pool.length);
-    var chosen = shuffle(pool).slice(0, n);
+    var chosen = chooseWords(pool, n);
     var items = chosen.map(function (w) {
       var dir = state.direction === "mixed" ? (Math.random() < 0.5 ? "en-hu" : "hu-en") : state.direction;
       return dir === "en-hu"
@@ -936,6 +1119,7 @@
     });
     state.listen = { items: items, index: 0, playing: true, stage: "first", token: { cancelled: false } };
     state.screen = "listen";
+    keepAwake(true);
     renderListen();
     playListenCurrent();
   }
@@ -1080,7 +1264,10 @@
         '<div class="quiz-footer">' +
           '<button class="next-btn" id="next-btn">' + (q.index === q.questions.length - 1 ? "Eredmény" : "Következő") + '</button>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+      '<button class="exit-link" id="quiz-exit">Kilépés</button>';
+
+    document.getElementById("quiz-exit").addEventListener("click", exitQuiz);
 
     root.querySelectorAll("[data-opt]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1109,6 +1296,7 @@
     var chosenText = current.options[idx];
     var isCorrect = chosenText === current.correct;
 
+    recordAnswer(current.en, current.hu, isCorrect);
     if (isCorrect) { q.score++; }
     else { q.mistakes.push(current); }
 
@@ -1123,11 +1311,13 @@
     document.getElementById("next-btn").classList.add("show");
   }
 
-  function selectAnswerVoiceMiss(current) {
+  function selectAnswerVoiceMiss(current, knownWrong) {
     var q = state.quiz;
     if (q.answered) return;
     q.answered = true;
     q.mistakes.push(current);
+    // ha csak a zaj miatt nem értette, a haladás nem romlik
+    if (knownWrong) recordAnswer(current.en, current.hu, false);
     root.querySelectorAll("[data-opt]").forEach(function (btn) {
       var i = parseInt(btn.getAttribute("data-opt"), 10);
       btn.disabled = true;
@@ -1152,19 +1342,18 @@
 
   // ---------- HANGVEZÉRELT KVÍZ ----------
   var recognitionInstance = null;
-  function getRecognition() {
-    if (!recognitionInstance && RecognitionCtor) {
-      try {
-        recognitionInstance = new RecognitionCtor();
-        recognitionInstance.continuous = false;
-        recognitionInstance.interimResults = false;
-        recognitionInstance.maxAlternatives = 3;
-      } catch (e) { recognitionInstance = null; }
-    }
-    return recognitionInstance;
-  }
+  var LISTEN_MS = 9000;
   function stopRecognition() {
-    try { if (recognitionInstance) recognitionInstance.abort(); } catch (e) {}
+    var r = recognitionInstance;
+    recognitionInstance = null;
+    if (r) { r.onresult = r.onerror = r.onend = null; try { r.abort(); } catch (e) {} }
+  }
+  function exitQuiz() {
+    if (state.quiz && state.quiz.voiceToken) state.quiz.voiceToken.cancelled = true;
+    cancelSpeech();
+    stopRecognition();
+    state.screen = "home";
+    renderHome();
   }
   function setMicStatus(text, cls) {
     var dot = document.getElementById("mic-dot");
@@ -1189,62 +1378,88 @@
     }, token);
   }
 
+  // egy hallgatási ablak: a nem illeszkedő hangokat (zaj, beszélgetés) eldobja és tovább figyel
   function listenForAnswer(current, lang, token, retryCount) {
     if (!canRecognize) return;
-    var rec = getRecognition();
-    if (!rec) { handleMicError(); return; }
-    rec.lang = lang;
-    var handled = false;
-    setMicStatus("hallgatlak…", "live");
-    rec.onresult = function (ev) {
-      if (token.cancelled || handled) return;
-      handled = true;
-      var transcript = ev.results[0][0].transcript;
-      var idx = matchSpokenToOption(transcript, current.options, lang);
-      processVoiceAnswer(idx, current, token);
-    };
-    rec.onerror = function (ev) {
-      if (token.cancelled || handled) return;
-      if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
-        handled = true;
-        handleMicError();
-        return;
-      }
-      handled = true;
-      retryOrGiveUp();
-    };
-    rec.onend = function () {
-      if (token.cancelled || handled) return;
-      handled = true;
-      retryOrGiveUp();
-    };
-    function retryOrGiveUp() {
-      if (token.cancelled) return;
-      if (retryCount < 1) {
-        setMicStatus("nem értettem…", "");
-        speakSequence([{ text: "Nem hallottalak, mondd ki újra.", lang: lang }], function () {
-          if (!token.cancelled) listenForAnswer(current, lang, token, retryCount + 1);
-        }, token);
-      } else {
-        processVoiceAnswer(-1, current, token);
-      }
+    var deadline = Date.now() + LISTEN_MS;
+    var done = false;
+    function alive() { return !token.cancelled && !done; }
+    function finish(action) {
+      if (!alive()) return;
+      done = true;
+      clearTimeout(timer);
+      stopRecognition();
+      action();
     }
-    try { rec.start(); } catch (e) { handleMicError(); }
+    var timer = setTimeout(timeUp, LISTEN_MS);
+    function timeUp() {
+      finish(function () {
+        if (retryCount < 1) {
+          setMicStatus("nem értettem…", "");
+          speakSequence([{ text: lang.indexOf("hu") === 0 ? "Nem értettem, mondd újra." : "Please say it again.", lang: lang }], function () {
+            if (!token.cancelled) listenForAnswer(current, lang, token, retryCount + 1);
+          }, token);
+        } else processVoiceAnswer(-1, current, token);
+      });
+    }
+    function act(result) {
+      finish(function () {
+        if (result === "repeat") voiceAskQuestion(current);
+        else if (result === "stop") exitQuiz();
+        else if (result === "skip") processVoiceAnswer(-1, current, token, true);
+        else processVoiceAnswer(result, current, token);
+      });
+    }
+    function startOnce() {
+      if (!alive()) return;
+      stopRecognition();
+      var rec;
+      try { rec = new RecognitionCtor(); } catch (e) { finish(handleMicError); return; }
+      recognitionInstance = rec;
+      rec.lang = lang;
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 5;
+      rec.onresult = function (ev) {
+        if (!alive()) return;
+        for (var i = ev.resultIndex || 0; i < ev.results.length; i++) {
+          var res = ev.results[i];
+          if (!res.isFinal) continue;
+          for (var a = 0; a < res.length; a++) {
+            var found = interpretSpeech(res[a].transcript, current.options, lang);
+            if (found !== -1) { act(found); return; }
+          }
+          setMicStatus("hallottam: „" + res[0].transcript + "” – mondd újra", "live");
+        }
+      };
+      rec.onerror = function (ev) {
+        if (!alive()) return;
+        if (["not-allowed", "service-not-allowed", "audio-capture", "network", "language-not-supported"].indexOf(ev.error) !== -1) {
+          finish(function () { handleMicError(ev.error); });
+        }
+      };
+      rec.onend = function () { if (alive() && Date.now() < deadline - 800) setTimeout(startOnce, 250); };
+      try { rec.start(); } catch (e) { finish(handleMicError); }
+    }
+    setMicStatus("hallgatlak…", "live");
+    setTimeout(startOnce, 300); // a felolvasás vége ne kerüljön a mikrofonba
   }
 
-  function handleMicError() {
+  function handleMicError(code) {
     state.micBlocked = true;
-    setMicStatus("mikrofon nem elérhető — koppints a válaszra", "");
+    setMicStatus(code === "network" ? "a hangfelismeréshez most nincs internet — koppints a válaszra" : "mikrofon nem elérhető — koppints a válaszra", "");
   }
 
-  function processVoiceAnswer(idx, current, token) {
+  function processVoiceAnswer(idx, current, token, knownWrong) {
     if (token.cancelled) return;
     setMicStatus("feldolgozás…", "");
     var isCorrect = idx !== -1 && current.options[idx] === current.correct;
-    if (idx === -1) selectAnswerVoiceMiss(current);
+    if (idx === -1) selectAnswerVoiceMiss(current, knownWrong);
     else selectAnswer(idx);
-    var feedbackText = idx === -1 ? ("Kihagyva. A helyes válasz: " + current.correct) : (isCorrect ? "Helyes!" : ("Nem, a helyes válasz: " + current.correct));
-    speakSequence([{ text: feedbackText, lang: "hu-HU" }], function () {
+    var answerLang = current.dir === "en-hu" ? "hu-HU" : "en-US";
+    var items = isCorrect ? [{ text: "Helyes!", lang: "hu-HU" }]
+      : [{ text: idx === -1 ? "A helyes válasz:" : "Nem. A helyes válasz:", lang: "hu-HU" }, { text: current.correct, lang: answerLang }];
+    speakSequence(items, function () {
       if (token.cancelled) return;
       setTimeout(function () { if (!token.cancelled) advanceQuiz(); }, 500);
     }, token);
@@ -1252,6 +1467,7 @@
 
   // ---------- EREDMÉNY ----------
   function renderResult() {
+    keepAwake(false);
     cancelSpeech();
     stopRecognition();
     var q = state.quiz;
@@ -1295,7 +1511,24 @@
     document.getElementById("retry-btn").addEventListener("click", startQuiz);
   }
 
-  renderHome();
+  var api = {
+    root: root, state: state, normalize: normalizeText, levenshtein: levenshtein, shuffle: shuffle,
+    cancelSpeech: cancelSpeech, stopQuizAudio: stopRecognition, keepAwake: keepAwake, home: function () { state.screen = "home"; renderHome(); },
+    data: allCategoryData, wordKey: wordKey, today: today, record: recordAnswer, progress: function () { return progress; }
+  };
+  function getJson(name) {
+    return fetch("data/" + name + ".json").then(function (r) { if (!r.ok) throw new Error(name); return r.json(); });
+  }
+  root.textContent = "Betöltés…";
+  Promise.all(["words", "stories", "grammar", "speaking"].map(getJson)).then(function (d) {
+    Object.keys(d[0]).forEach(function (k) { WORD_BANK[k] = d[0][k]; });
+    window.Lesson.init(api, { stories: d[1], grammar: d[2], speaking: d[3] });
+    renderHome();
+  }).catch(function () {
+    root.textContent = "Nem sikerült betölteni a tartalmat. Ellenőrizd, hogy a data mappa fel van-e töltve, és nyisd meg újra interneten.";
+  });
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
 </script>
 </body>

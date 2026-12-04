@@ -1,0 +1,352 @@
+[
+ {
+  "id": "present_perfect",
+  "title": "Present Perfect és Past Simple",
+  "rule": "Present Perfect: have vagy has, plusz a harmadik alak. Akkor használd, ha a múltbeli dolognak most is hatása van. Ha konkrét múlt időpont van, Past Simple kell.",
+  "items": [
+   {
+    "level": 1,
+    "task": "Tedd Present Perfectbe.",
+    "prompt": "I finish the report. Use: already.",
+    "answer": "I have already finished the report.",
+    "key": "have already finished"
+   },
+   {
+    "level": 1,
+    "task": "Tedd Present Perfectbe.",
+    "prompt": "She sends the email. Use: just.",
+    "answer": "She has just sent the email.",
+    "key": "has just sent"
+   },
+   {
+    "level": 1,
+    "task": "Tedd tagadóba, Present Perfectben.",
+    "prompt": "We receive the certificate. Use: not yet.",
+    "answer": "We have not received the certificate yet.",
+    "key": "have not received"
+   },
+   {
+    "level": 1,
+    "task": "Tedd Past Simple-be.",
+    "prompt": "I check the gauge. Use: yesterday.",
+    "answer": "I checked the gauge yesterday.",
+    "key": "checked"
+   },
+   {
+    "level": 2,
+    "task": "Kérdezz Present Perfectben.",
+    "prompt": "You visit this customer. Use: ever.",
+    "answer": "Have you ever visited this customer?",
+    "key": "have you ever visited"
+   },
+   {
+    "level": 2,
+    "task": "Tedd Present Perfectbe.",
+    "prompt": "We work on this problem. Use: since Monday.",
+    "answer": "We have worked on this problem since Monday.",
+    "key": "have worked"
+   },
+   {
+    "level": 2,
+    "task": "Tedd Past Simple-be.",
+    "prompt": "The audit ends. Use: two days ago.",
+    "answer": "The audit ended two days ago.",
+    "key": "ended"
+   },
+   {
+    "level": 3,
+    "task": "Tedd folyamatos Present Perfectbe.",
+    "prompt": "They test the parts. Use: for three hours.",
+    "answer": "They have been testing the parts for three hours.",
+    "key": "have been testing"
+   },
+   {
+    "level": 3,
+    "task": "Tedd Present Perfectbe.",
+    "prompt": "This is the first time I see such a crack.",
+    "answer": "This is the first time I have seen such a crack.",
+    "key": "have seen"
+   }
+  ]
+ },
+ {
+  "id": "future",
+  "title": "Jövő idő",
+  "rule": "Will: hirtelen döntés, ígéret, jóslat. Going to: előre eltervezett szándék. Present Continuous: lefixált program.",
+  "items": [
+   {
+    "level": 1,
+    "task": "Mondd going to szerkezettel.",
+    "prompt": "I check the batch tomorrow.",
+    "answer": "I am going to check the batch tomorrow.",
+    "key": "am going to check"
+   },
+   {
+    "level": 1,
+    "task": "Ígérd meg will-lel.",
+    "prompt": "I call you back.",
+    "answer": "I will call you back.",
+    "key": "will call"
+   },
+   {
+    "level": 1,
+    "task": "Mondd lefixált programként, Present Continuousszal.",
+    "prompt": "We meet the supplier on Friday.",
+    "answer": "We are meeting the supplier on Friday.",
+    "key": "are meeting"
+   },
+   {
+    "level": 2,
+    "task": "Mondd going to szerkezettel.",
+    "prompt": "They replace the die next week.",
+    "answer": "They are going to replace the die next week.",
+    "key": "are going to replace"
+   },
+   {
+    "level": 2,
+    "task": "Kérdezz will-lel.",
+    "prompt": "The parts arrive on time.",
+    "answer": "Will the parts arrive on time?",
+    "key": "will the parts arrive"
+   },
+   {
+    "level": 3,
+    "task": "Tedd Future Continuousba.",
+    "prompt": "This time tomorrow, I audit the supplier.",
+    "answer": "This time tomorrow, I will be auditing the supplier.",
+    "key": "will be auditing"
+   },
+   {
+    "level": 3,
+    "task": "Tedd Future Perfectbe.",
+    "prompt": "By Friday, we finish the tests.",
+    "answer": "By Friday, we will have finished the tests.",
+    "key": "will have finished"
+   }
+  ]
+ },
+ {
+  "id": "conditional",
+  "title": "Feltételes mód",
+  "rule": "Első típus, reális: if plusz jelen idő, majd will. Második típus, elképzelt: if plusz múlt idő, majd would.",
+  "items": [
+   {
+    "level": 1,
+    "task": "Első típusú feltételes mondat.",
+    "prompt": "The material is late. We stop production.",
+    "answer": "If the material is late, we will stop production.",
+    "key": "will stop"
+   },
+   {
+    "level": 1,
+    "task": "Első típusú feltételes mondat.",
+    "prompt": "You send the photos. I check them.",
+    "answer": "If you send the photos, I will check them.",
+    "key": "will check"
+   },
+   {
+    "level": 1,
+    "task": "Második típusú feltételes mondat.",
+    "prompt": "I have more time. I learn German.",
+    "answer": "If I had more time, I would learn German.",
+    "key": "would learn"
+   },
+   {
+    "level": 2,
+    "task": "Második típusú feltételes mondat.",
+    "prompt": "We have a new press. We work faster.",
+    "answer": "If we had a new press, we would work faster.",
+    "key": "would work"
+   },
+   {
+    "level": 2,
+    "task": "Kezdd így: unless.",
+    "prompt": "If you do not sign it, we cannot ship.",
+    "answer": "Unless you sign it, we cannot ship.",
+    "key": "unless you sign"
+   },
+   {
+    "level": 3,
+    "task": "Harmadik típusú feltételes mondat.",
+    "prompt": "We did not test it. We did not find the crack.",
+    "answer": "If we had tested it, we would have found the crack.",
+    "key": "would have found"
+   },
+   {
+    "level": 3,
+    "task": "Harmadik típusú feltételes mondat.",
+    "prompt": "He did not read the instruction. He made a mistake.",
+    "answer": "If he had read the instruction, he would not have made a mistake.",
+    "key": "would not have made"
+   }
+  ]
+ },
+ {
+  "id": "passive",
+  "title": "Szenvedő szerkezet",
+  "rule": "A be ige megfelelő alakja, plusz a harmadik alak. Akkor használd, ha a cselekvés fontosabb, mint a cselekvő.",
+  "items": [
+   {
+    "level": 1,
+    "task": "Mondd szenvedő szerkezettel.",
+    "prompt": "We test every part.",
+    "answer": "Every part is tested.",
+    "key": "is tested"
+   },
+   {
+    "level": 1,
+    "task": "Mondd szenvedő szerkezettel.",
+    "prompt": "Somebody blocked the batch.",
+    "answer": "The batch was blocked.",
+    "key": "was blocked"
+   },
+   {
+    "level": 1,
+    "task": "Mondd szenvedő szerkezettel.",
+    "prompt": "We check the gauges every year.",
+    "answer": "The gauges are checked every year.",
+    "key": "are checked"
+   },
+   {
+    "level": 2,
+    "task": "Mondd szenvedő szerkezettel.",
+    "prompt": "They have approved the drawing.",
+    "answer": "The drawing has been approved.",
+    "key": "has been approved"
+   },
+   {
+    "level": 2,
+    "task": "Mondd szenvedő szerkezettel.",
+    "prompt": "We must close the action.",
+    "answer": "The action must be closed.",
+    "key": "must be closed"
+   },
+   {
+    "level": 3,
+    "task": "Mondd szenvedő szerkezettel.",
+    "prompt": "They are repairing the furnace.",
+    "answer": "The furnace is being repaired.",
+    "key": "is being repaired"
+   },
+   {
+    "level": 3,
+    "task": "Mondd szenvedő szerkezettel.",
+    "prompt": "Somebody should have informed the customer.",
+    "answer": "The customer should have been informed.",
+    "key": "should have been informed"
+   }
+  ]
+ },
+ {
+  "id": "polite",
+  "title": "Udvarias kérés módbeli segédigékkel",
+  "rule": "Could you plusz ige: udvarias kérés. Would you mind plusz ing alak: még udvariasabb. May I: engedélykérés.",
+  "items": [
+   {
+    "level": 1,
+    "task": "Kérd udvariasan, could you kezdéssel.",
+    "prompt": "Send me the report.",
+    "answer": "Could you send me the report, please?",
+    "key": "could you send"
+   },
+   {
+    "level": 1,
+    "task": "Kérd udvariasan, could you kezdéssel.",
+    "prompt": "Repeat the number.",
+    "answer": "Could you repeat the number, please?",
+    "key": "could you repeat"
+   },
+   {
+    "level": 1,
+    "task": "Kérj engedélyt, may I kezdéssel.",
+    "prompt": "I ask a question.",
+    "answer": "May I ask a question?",
+    "key": "may i ask"
+   },
+   {
+    "level": 2,
+    "task": "Kezdd így: would you mind.",
+    "prompt": "Wait a moment.",
+    "answer": "Would you mind waiting a moment?",
+    "key": "would you mind waiting"
+   },
+   {
+    "level": 2,
+    "task": "Javasolj, we should kezdéssel.",
+    "prompt": "Check the data again.",
+    "answer": "We should check the data again.",
+    "key": "we should check"
+   },
+   {
+    "level": 3,
+    "task": "Kezdd így: I was wondering if you could.",
+    "prompt": "Confirm the delivery date.",
+    "answer": "I was wondering if you could confirm the delivery date.",
+    "key": "if you could confirm"
+   },
+   {
+    "level": 3,
+    "task": "Kezdd így: would it be possible to.",
+    "prompt": "Move the audit.",
+    "answer": "Would it be possible to move the audit?",
+    "key": "would it be possible to move"
+   }
+  ]
+ },
+ {
+  "id": "reported",
+  "title": "Függő beszéd",
+  "rule": "Ha a bevezető ige múlt idejű, az idő általában egyet hátrébb lép: am-ből was, will-ből would.",
+  "items": [
+   {
+    "level": 1,
+    "task": "Mondd függő beszédben, így kezdd: He said.",
+    "prompt": "I am busy.",
+    "answer": "He said he was busy.",
+    "key": "he was"
+   },
+   {
+    "level": 1,
+    "task": "Mondd függő beszédben, így kezdd: She said.",
+    "prompt": "I need the drawing.",
+    "answer": "She said she needed the drawing.",
+    "key": "she needed"
+   },
+   {
+    "level": 1,
+    "task": "Mondd függő beszédben, így kezdd: They said.",
+    "prompt": "We will pay.",
+    "answer": "They said they would pay.",
+    "key": "would pay"
+   },
+   {
+    "level": 2,
+    "task": "Mondd függő beszédben, így kezdd: He said.",
+    "prompt": "I have found the problem.",
+    "answer": "He said he had found the problem.",
+    "key": "had found"
+   },
+   {
+    "level": 2,
+    "task": "Mondd függő beszédben, így kezdd: She asked me.",
+    "prompt": "Are you ready?",
+    "answer": "She asked me if I was ready.",
+    "key": "i was ready"
+   },
+   {
+    "level": 3,
+    "task": "Mondd függő beszédben, így kezdd: He asked me.",
+    "prompt": "When did you test it?",
+    "answer": "He asked me when I had tested it.",
+    "key": "had tested"
+   },
+   {
+    "level": 3,
+    "task": "Mondd függő beszédben, így kezdd: She told me.",
+    "prompt": "Do not ship the parts.",
+    "answer": "She told me not to ship the parts.",
+    "key": "not to ship"
+   }
+  ]
+ }
+]
