@@ -549,7 +549,7 @@
   var state = {
     screen: "home",
     direction: "mixed",
-    selectedCats: { minosegugy: true, gepeszet: false, hetkoznapi: false, epitoipar: false, nyelvtan: false, sport: false, egeszsegugy: false, etel: false, utazas: false, csalad: false, iskola: false, bunugy: false, otthon: false, tarsadalom: false, technologia: false, fogalmazas: false, sajat: false },
+    selectedCats: {}, // ami nincs false-ra állítva, az be van jelölve
     questionCount: 10,
     quiz: null,
     listen: null,
@@ -809,11 +809,10 @@
   var saved = load("szogyakorlo-settings", null);
   if (saved) {
     ["direction", "questionCount", "handsFree", "handsFreeMode", "smart"].forEach(function (k) { if (saved[k] !== undefined) state[k] = saved[k]; });
-    if (saved.selectedCats) state.selectedCats = saved.selectedCats;
     if (!canRecognize) state.handsFreeMode = "listen";
   }
   function saveSettings() {
-    store("szogyakorlo-settings", { direction: state.direction, questionCount: state.questionCount, handsFree: state.handsFree, handsFreeMode: state.handsFreeMode, smart: state.smart, selectedCats: state.selectedCats });
+    store("szogyakorlo-settings", { direction: state.direction, questionCount: state.questionCount, handsFree: state.handsFree, handsFreeMode: state.handsFreeMode, smart: state.smart });
   }
   var wakeLock = null;
   function keepAwake(on) {
@@ -873,14 +872,14 @@
     var data = allCategoryData();
     var keys = catKeys(data);
     var totalSelected = 0;
-    keys.forEach(function (k) { if (state.selectedCats[k]) totalSelected += data[k].words.length; });
+    keys.forEach(function (k) { if (state.selectedCats[k] !== false) totalSelected += data[k].words.length; });
 
     var learned = 0, seen = 0;
     Object.keys(progress).forEach(function (k) { seen++; if (progress[k].box >= 4) learned++; });
 
     var catRows = keys.map(function (k) {
       var cat = data[k];
-      var checked = state.selectedCats[k] ? "checked" : "";
+      var checked = state.selectedCats[k] !== false && cat.words.length ? "checked" : "";
       var disabled = cat.words.length === 0 ? "disabled" : "";
       return '<label class="cat-row" style="' + (cat.words.length === 0 ? "opacity:0.45;" : "") + '">' +
         '<input type="checkbox" data-cat="' + k + '" ' + checked + ' ' + disabled + '>' +
@@ -924,6 +923,7 @@
         '</div>' +
         '<div class="section">' +
           '<h2>Témák</h2>' +
+          '<div class="file-row" style="margin:0 0 8px"><button class="btn-small" id="all-on">Mind bejelöl</button><button class="btn-small" id="all-off">Mind kikapcsol</button></div>' +
           '<div class="cat-list">' + catRows + '</div>' +
         '</div>' +
         '<div class="section">' +
@@ -984,6 +984,9 @@
         renderHome();
       });
     });
+    function setAll(on) { keys.forEach(function (k) { state.selectedCats[k] = on; }); renderHome(); }
+    document.getElementById("all-on").onclick = function () { setAll(true); };
+    document.getElementById("all-off").onclick = function () { setAll(false); };
     // esemény: kategória checkbox
     root.querySelectorAll("[data-cat]").forEach(function (b) {
       b.addEventListener("change", function () {
@@ -1021,7 +1024,7 @@
       if (!confirm("Biztosan törlöd az összes saját és betöltött szót?")) return;
       custom = [];
       saveCustom();
-      state.selectedCats.sajat = false;
+      delete state.selectedCats.sajat;
       renderHome();
     });
     var startBtn = document.getElementById("start-btn");
@@ -1061,7 +1064,7 @@
     var data = allCategoryData();
     var pool = [];
     catKeys(data).forEach(function (k) {
-      if (state.selectedCats[k]) {
+      if (state.selectedCats[k] !== false) {
         data[k].words.forEach(function (w) { pool.push({ en: w[0], hu: w[1] }); });
       }
     });
